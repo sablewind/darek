@@ -1,0 +1,63 @@
+import { test, expect } from "./fixtures";
+
+test("AC-02.1 Arabic for an Arabic phone, English otherwise, with a manual switch", async ({ browser }) => {
+  for (const [locale, lang] of [["ar-JO", "ar"], ["fr-FR", "en"]] as const) {
+    const context = await browser.newContext({ locale, baseURL: "http://localhost:5173" });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await context.close();
+  }
+  const context = await browser.newContext({ locale: "en-US", baseURL: "http://localhost:5173" });
+  const page = await context.newPage();
+  await page.goto("/?lang=en#/account");
+  await page.getByRole("button", { name: "العربية" }).click();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await context.close();
+});
+
+test("AC-02.2 filters show only matches, with the same count in list and map", async ({ page }) => {
+  await page.goto("/#/search");
+  const count = page.getByTestId("result-count");
+  const pins = page.locator(".leaflet-marker-icon");
+  const results = page.getByRole("list", { name: "Results" }).getByRole("listitem");
+  await expect(count).toHaveText("5 properties");
+  await expect(pins).toHaveCount(5);
+  await page.getByRole("button", { name: "List" }).click();
+  await expect(results).toHaveCount(5);
+  for (const item of await results.all()) await expect(item).toContainText("2 bed");
+
+  await page.getByRole("button", { name: "2 bedrooms" }).click();
+  await expect(count).not.toHaveText("5 properties");
+  const n = await results.count();
+  await expect(count).toHaveText(`${n} properties`);
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await expect(pins).toHaveCount(n);
+
+  await page.getByRole("textbox", { name: "Search by area" }).fill("nowhere at all");
+  await expect(count).toHaveText("0 properties");
+  await expect(page.getByText("No property matches")).toBeVisible();
+});
+
+test("AC-02.3 property page shows photos, price, details, verification and satellite view", async ({ page }) => {
+  await page.goto("/#/property/p1");
+  await expect(page.getByText("1 / 8")).toBeVisible();
+  await expect(page.locator(".price")).toHaveText("450JOD a month");
+  await expect(page.getByText("2 bed, 1 bath, 110 m², third floor, furnished")).toBeVisible();
+  await expect(page.getByText("Ownership checked")).toBeVisible();
+  await expect(page.getByRole("img", { name: /Satellite view/ })).toBeVisible();
+  await expect(page.getByText("Esri, Maxar")).toBeVisible();
+
+  await page.goto("/#/property/s2");
+  await expect(page.getByText("Not verified yet")).toBeVisible();
+  await expect(page.getByText("Ownership checked")).toHaveCount(0);
+});
+
+test("AC-02.4 a dark phone theme gives the dark app", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(10, 26, 29)");
+});

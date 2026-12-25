@@ -49,7 +49,7 @@
 
 @layer components {
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 14px; border: 1.5px solid var(--primary); background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none }
-  a.btn { color: var(--on-primary) }
+  a.btn { color: var(--on-primary); font-weight: 400 }
   .btn.quiet { background: transparent; color: var(--primary) }
   .btn.full { width: 100% }
   .verified { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink) }
@@ -79,4 +79,33 @@
   nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 14px; color: var(--muted); text-decoration: none; min-height: 48px; justify-content: center }
   nav a[aria-current] { color: var(--primary); font-weight: 600 }
   .cta { padding: 12px 20px 20px; background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 10px }
+
+  .photo { display: block; width: 100%; border: 0; padding: 0; border-radius: 20px; overflow: hidden; position: relative; background: var(--line); color: var(--ink) }
+  .photo > a { display: block; height: 100% }
+  .photo img { width: 100%; height: 100%; object-fit: cover }
+  .photo .tag { position: absolute; inset-inline-start: 12px; bottom: 12px; background: var(--surface); border-radius: 12px; padding: 4px 10px 4px 6px }
+  .photo .save { position: absolute; inset-inline-end: 12px; top: 12px }
+  .save[aria-pressed=true] svg { fill: currentColor }
+  .badge { position: absolute; inset-inline-start: 12px; top: 12px; background: var(--seal); color: var(--ink-fixed); border-radius: 999px; padding: 2px 12px; font-size: 14px; font-weight: 600 }
+  .price { font-family: 'Alexandria', 'Readex Pro', sans-serif; font-size: 22px; font-weight: 700 }
+  .price small { font: 400 14px 'Readex Pro'; color: var(--muted); margin-inline-start: 4px }
+  .row { display: flex; align-items: center; gap: 12px }
+  .between { justify-content: space-between }
+  .card { background: var(--surface); border-radius: 18px; border: 1px solid var(--line); padding: 14px; color: var(--ink); text-decoration: none }
+  .why { display: flex; gap: 8px; align-items: flex-start; background: var(--tint); border-radius: 12px; padding: 8px 12px; font-size: 14px }
+  .why > svg { flex: none }
+  .chips { display: flex; gap: 8px; overflow: auto; scrollbar-width: none; flex: none }
+  .chip { white-space: nowrap; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; text-decoration: none; color: var(--ink) }
+  .chip[aria-pressed=true] { background: var(--primary); color: var(--on-primary); border-color: var(--primary) }
+  .thumb { width: 84px; height: 84px; border-radius: 14px; object-fit: cover; flex: none }
+  label.f { min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted) }
+  label.f input, label.f select, label.f textarea, .field { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 0 14px; color: var(--ink); font-size: 16px }
+  label.f textarea { padding-block: 12px; resize: vertical }
+  label.check { display: flex; align-items: center; gap: 10px; min-height: 40px }
+  label.check input { width: 20px; height: 20px; accent-color: var(--primary) }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; gap: 4px }
+  .seg button { min-height: 40px; border: 0; border-radius: 10px; background: transparent; font-size: 14px }
+  .seg button[aria-pressed=true] { background: var(--primary); color: var(--on-primary) }
+  .list { list-style: none; display: flex; flex-direction: column; gap: 16px }
+  .error { color: var(--danger); font-size: 14px }
 }

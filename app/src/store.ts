@@ -6,7 +6,7 @@ export function createStore<S>(key: string, seed: () => S) {
   const load = (): S => {
     try {
       const raw = localStorage.getItem(key);
-      if (raw) return JSON.parse(raw) as S;
+      if (raw) return { ...seed(), ...(JSON.parse(raw) as S) };
     } catch {
       /* a damaged or blocked store falls back to the sample data */
     }
