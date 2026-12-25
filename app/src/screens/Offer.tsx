@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navigate, Link, useNavigate, useParams } from "react-router";
+import { Icon } from "../components/icons";
 import { Screen } from "../components/Screen";
 import { addDays, dayMonth, endOfTerm, fromIso, monthsFrom, monthYear, today, toIso, type Term } from "../dates";
 import { num } from "../format";
@@ -117,11 +118,15 @@ export function Offer() {
         <div className="row between">
           <div className="flex items-center gap-1">
             <button className="arrow" aria-label={t("Previous month", "الشهر السابق")} disabled={month.slice(0, 7) <= today().slice(0, 7)} onClick={() => move(-1)}>
-              <span className="flip">‹</span>
+              <span className="flip">
+                <Icon name="back" size={20} />
+              </span>
             </button>
             <h3 className="text-[18px]">{monthYear(lang, month)}</h3>
             <button className="arrow" aria-label={t("Next month", "الشهر التالي")} onClick={() => move(1)}>
-              <span className="flip">›</span>
+              <span className="fwd">
+                <Icon name="back" size={20} />
+              </span>
             </button>
           </div>
           {term && <span className="muted">{t(`to ${dayMonth(lang, term.to)}`, `حتى ${dayMonth(lang, term.to)}`)}</span>}

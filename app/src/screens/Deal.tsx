@@ -87,12 +87,7 @@ export function DealView({ deal, tabs, children }: { deal: Deal; tabs?: boolean;
         })}
       </ol>
       <div className="card">
-        <div className="row between">
-          <h3 className="text-[18px]">{t("Deal log", "سجل الصفقة")}</h3>
-          <Link className="log-action" to={gated(state, `/messages/${p.id}${owner ? `?with=${deal.seeker}` : ""}`)}>
-            {t("Message", "راسِل")}
-          </Link>
-        </div>
+                  <h3 className="text-[18px]">{t("Deal log", "سجل الصفقة")}</h3>
         <ul className="log muted" aria-label={t("Deal log", "سجل الصفقة")}>
           {deal.log.map((entry, i) => (
             <li key={i}>
@@ -103,6 +98,9 @@ export function DealView({ deal, tabs, children }: { deal: Deal; tabs?: boolean;
           ))}
         </ul>
       </div>
+      <Link className="btn quiet" to={gated(state, `/messages/${p.id}${owner ? `?with=${deal.seeker}` : ""}`)}>
+        {t("Message", "راسِل")}
+      </Link>
       <Link className="btn quiet" to={`/review/${deal.id}`}>
         {t("Review or report a problem", "قيّم أو أبلغ عن مشكلة")}
       </Link>

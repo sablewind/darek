@@ -21,8 +21,8 @@ header .brand{font:800 24px Alexandria,sans-serif;margin-inline-end:auto;display
 .hero{position:relative;overflow:hidden;padding:40px 0;min-height:calc(100svh - 69px);display:flex;align-items:center}
 .hero .cols{width:min(1120px,100% - 40px)}
 .phonewrap{position:relative;width:312px;margin-inline:auto}
-.phonewrap>.plot{position:absolute;inset-inline-end:-44px;top:56px;z-index:2;animation:lit 1.2s .4s both}
-@media(max-width:420px){.phonewrap>.plot{inset-inline-end:-14px}}
+.phonewrap>.plot{position:absolute;inset-inline-end:-72px;top:-28px;z-index:2;animation:lit 1.2s .4s both}
+@media(max-width:420px){.phonewrap>.plot{inset-inline-end:-34px;top:-48px;width:68px;height:68px}}
 @keyframes lit{from{fill-opacity:0}to{fill-opacity:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative}
@@ -82,5 +82,7 @@ footer{padding:32px 0;font-size:16px}
 section[id]{scroll-margin-top:68px}
 .parcel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(max-width:860px){.parcel text{display:none}}
+/* Keep the parcel lines and numbers out from behind the headline. */
+@media(min-width:861px){.parcel{mask-image:linear-gradient(to right,transparent 45%,#000 66%)}[dir=rtl] .parcel{mask-image:linear-gradient(to left,transparent 45%,#000 66%)}}
 .full-demo{display:block;margin-top:16px;text-align:center;font-size:16px;color:inherit}
 .lang{color:inherit;cursor:pointer}

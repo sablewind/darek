@@ -47,7 +47,7 @@ test("AC-02.3 property page shows photos, price, details, verification and satel
   await expect(page.locator(".price")).toHaveText("450JOD a month");
   await expect(page.getByText("2 bed, 1 bath, 110 m², third floor, furnished")).toBeVisible();
   await expect(page.getByText("Ownership checked")).toBeVisible();
-  await expect(page.getByRole("img", { name: /Satellite view/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Satellite view/ })).toBeVisible();
   await expect(page.getByText("Esri, Maxar")).toBeVisible();
 
   await page.goto("/#/property/s2");

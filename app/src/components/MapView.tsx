@@ -62,5 +62,5 @@ export function MapView({ label, kind, center, zoom, height, pins, onPin, onPick
     }
   }, [pins, kind]);
 
-  return <div ref={box} className="livemap" style={{ height }} role={onPick ? "application" : "img"} aria-label={label} />;
+  return <div ref={box} className="livemap" style={{ height }} role={onPick ? "application" : "region"} aria-label={label} />;
 }

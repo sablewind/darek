@@ -24,7 +24,7 @@ test("AC-08.1 pinned land appears in search", async ({ page }) => {
 
   await expect(page).toHaveURL(/#\/property\//);
   await expect(page.getByRole("heading", { name: "Land in Dabouq" })).toBeVisible();
-  await expect(page.getByRole("img", { name: /Satellite view/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Satellite view/ })).toBeVisible();
 
   await page.goto("/#/search");
   await page.getByRole("button", { name: "Rent" }).click();
