@@ -1,5 +1,6 @@
-/** Where investors and partners write. The contact button stays hidden while this is empty. */
-export const CONTACT_EMAIL: string = "";
+/** Where investors and partners write and call; both are shown on the public showcase page. */
+export const CONTACT_EMAIL = "sablewind.dev@gmail.com";
+export const CONTACT_PHONE = "+962798748773";
 
 export const APK_URL = "https://github.com/sablewind/darek/releases/latest";
 /** Asked by the showcase for the file of the newest release; APK_URL stays if it has no answer. */

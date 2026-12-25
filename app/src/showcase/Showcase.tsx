@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Plot } from "../components/icons";
-import { CONTACT_EMAIL, DEMO_URL } from "../config";
+import { CONTACT_EMAIL, CONTACT_PHONE, DEMO_URL } from "../config";
 import { img } from "../format";
 import { useI18n } from "../i18n";
 import { AUDIENCES, COMPARISON, CROPS, EARNINGS, FEATURES, MORE, PAINS, PARTNERS, PATH, TRY, type Pair } from "./content";
@@ -277,13 +277,15 @@ export function Showcase() {
                 </div>
               ))}
             </div>
-            {CONTACT_EMAIL && (
-              <div className="actions">
-                <a className="btn" href={`mailto:${CONTACT_EMAIL}`}>
-                  {CONTACT_EMAIL}
-                </a>
-              </div>
-            )}
+            <div className="actions">
+              <a className="btn" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              {/* Digits stay left to right in Arabic. */}
+              <a className="btn quiet" href={`tel:${CONTACT_PHONE}`} dir="ltr">
+                {CONTACT_PHONE.replace(/^(\+962)(\d)(\d{4})(\d{4})$/, "$1 $2 $3 $4")}
+              </a>
+            </div>
           </div>
         </section>
       </main>

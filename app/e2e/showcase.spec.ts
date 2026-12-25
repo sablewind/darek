@@ -7,8 +7,9 @@ test("AC-01.1 the story runs from the problem to contact", async ({ page }) => {
   const tops = await page.locator("main > section").evaluateAll((sections) => sections.map((s) => s.getBoundingClientRect().top));
   expect(tops).toEqual([...tops].sort((a, b) => a - b));
   await expect(page.getByRole("link", { name: "Download the APK" })).toHaveAttribute("href", "https://github.com/sablewind/darek/releases/latest");
-  // No address yet, so no contact button.
-  await expect(page.locator("#contact").getByRole("link")).toHaveCount(0);
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "sablewind.dev@gmail.com" })).toHaveAttribute("href", "mailto:sablewind.dev@gmail.com");
+  await expect(contact.getByRole("link", { name: "+962 7 9874 8773" })).toHaveAttribute("href", "tel:+962798748773");
 });
 
 test("AC-01.2 picking an audience shows its benefits and features", async ({ page }) => {
@@ -29,7 +30,7 @@ test("AC-01.3 the whole page follows the language and its direction", async ({ p
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("بيتك القادم، مباشرة من مالك موثّق");
   // textContent includes hidden panels, so untranslated text cannot hide in one.
   const text = await page.locator("#root").evaluate((root) => root.textContent!);
-  const latin = text.replace(/English|APK|Sablewind/g, "").match(/[A-Za-z]{2,}/g);
+  const latin = text.replace(/sablewind\.dev@gmail\.com|English|APK|Sablewind/g, "").match(/[A-Za-z]{2,}/g);
   expect(latin).toBeNull();
   await expect(page.locator("iframe").first()).toHaveAttribute("src", /lang=ar/);
   await page.getByRole("button", { name: "English" }).click();
