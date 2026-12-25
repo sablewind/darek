@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/sablewind/darek/compare/v0.2.0...v0.2.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* keep the signing step tolerant of secrets piped from PowerShell (T-011) ([5888f22](https://github.com/sablewind/darek/commit/5888f22b94ec17c2c23a629566411e2447ef3225))
+
 ## [0.2.0](https://github.com/sablewind/darek/compare/v0.1.0...v0.2.0) (2026-12-25)
 
 
