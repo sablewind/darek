@@ -70,7 +70,7 @@ jobs:
             exit 1
           fi
           trap 'rm -f "$KEYSTORE_FILE"' EXIT
-          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KEYSTORE_FILE"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode --ignore-garbage > "$KEYSTORE_FILE"
           cd android
           ./gradlew --no-daemon assembleRelease
       - name: Check the signature and attach the APK to the release
