@@ -30,3 +30,5 @@ T-010 verify: cd app && npx playwright test -g "AC-01\.[1-5]" -> 5 passed; suite
 T-010 done 666b758
 T-010 follow-up d8cc9ab: screenshot comparison fixes; vitest 22 passed, playwright 31 passed
 T-011 doing
+T-011 verify: cd app && npx playwright test -g "AC-01\.6" -> 1 passed; suite: vitest 22 passed, playwright 32 passed; renamed Pages layout checked on a local static server. CI runs (APK build, gh run list) pending push
+T-011 done 535c046
