@@ -80,9 +80,11 @@ export function PropertyPage() {
           <div className="font-semibold">{tx(owner.name)}</div>
           <div className="muted">{t(`${owner.rating} from ${owner.reviews} reviews`, `${owner.rating} من ${owner.reviews} تقييماً`)}</div>
         </div>
-        <Link className="btn quiet" to={gated(state, `/messages/${p.id}`)}>
-          {t("Message", "راسِل")}
-        </Link>
+        {currentPerson(state).role !== "owner" && (
+          <Link className="btn quiet" to={gated(state, `/messages/${p.id}`)}>
+            {t("Message", "راسِل")}
+          </Link>
+        )}
       </div>
       <h3 className="text-[18px]">{t("From above", "من الأعلى")}</h3>
       <MapView label={t("Satellite view of the property", "صورة القمر الصناعي للعقار")} kind="sat" center={spot} zoom={17} height={180} pins={[{ id: p.id, lat: p.lat, lng: p.lng, text: "●", on: true }]} />

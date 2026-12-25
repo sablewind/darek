@@ -107,6 +107,7 @@ test("AC-06.1 an owner is not offered to send an offer", async ({ page }) => {
   await page.goto("/#/property/p1");
   await expect(page.getByRole("link", { name: /send an offer/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Switch to a home seeker to continue" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Message", exact: true })).toHaveCount(0);
   await page.goto("/#/offer/p1");
   await expect(page.getByRole("button", { name: /^Send offer/ })).toHaveCount(0);
 });
