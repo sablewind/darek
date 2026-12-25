@@ -138,4 +138,18 @@
   .dot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; flex: none; font-size: 14px; font-weight: 600; z-index: 1 }
   .done .dot { background: var(--primary); border-color: var(--primary); color: var(--on-primary) }
   .now .dot { border-color: var(--seal); background: var(--seal); color: var(--ink-fixed) }
+  .month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; text-align: center }
+  .month button { height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); padding: 0 }
+  .month button.within { background: var(--tint) }
+  .month button.picked { background: var(--seal); color: var(--ink-fixed) }
+  .month button.full { text-decoration: line-through; color: var(--muted) }
+  .month button.full.picked { color: var(--ink-fixed) }
+  .month button:disabled { opacity: 1; color: var(--muted); text-decoration: line-through }
+  .arrow { width: 32px; height: 32px; border: 0; background: transparent; color: var(--primary); font-size: 22px; line-height: 1 }
+  .seg button { padding: 0 2px }
+  .status { display: inline-block; margin-top: 10px; border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 600; background: var(--tint) }
+  a .status { margin-top: 0 }
+  .status.accepted { color: var(--success) }
+  .status.rejected { color: var(--danger) }
+  button.why.choice { border: 0; font-weight: 600 }
 }

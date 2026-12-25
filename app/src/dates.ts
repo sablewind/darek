@@ -18,3 +18,16 @@ export const monthYear = (lang: Lang, iso: string) => format(lang, iso, { month:
 export const dayMonth = (lang: Lang, iso: string) => format(lang, iso, { day: "numeric", month: "long" });
 export const dayMonthYear = (lang: Lang, iso: string) => format(lang, iso, { day: "numeric", month: "long", year: "numeric" });
 export const weekdayDate = (lang: Lang, iso: string) => format(lang, iso, { weekday: "long", day: "numeric", month: "long" });
+
+export type Term = { from: string; to: string };
+
+/** Starting in the first week runs to a month's end; otherwise to the day before the same date. */
+export function endOfTerm(from: string, months: number) {
+  const d = fromIso(from);
+  const day = d.getDate() <= 7 ? 0 : d.getDate() - 1;
+  return toIso(new Date(d.getFullYear(), d.getMonth() + months, day));
+}
+
+export const overlaps = (a: Term, b: Term) => a.from <= b.to && b.from <= a.to;
+
+export const termMonths = (from: string, to: string) => Math.round(((fromIso(to).getTime() - fromIso(from).getTime()) / 86_400_000 + 1) / 30.44);

@@ -1,8 +1,8 @@
 import { Link } from "react-router";
+import { Avatar } from "../components/Avatar";
 import { Icon } from "../components/icons";
 import { Screen } from "../components/Screen";
 import { PEOPLE, type Situation } from "../data/seed";
-import { img } from "../format";
 import { useI18n } from "../i18n";
 import { describe, FLAGS } from "../situation";
 import { currentPerson, situationOf, store } from "../state";
@@ -22,7 +22,7 @@ export function Account() {
         const about = state.situations[p.id] ? describe(state.situations[p.id]!) : p.about;
         return (
           <button key={p.id} className={on ? "card row person on" : "card row person"} aria-pressed={on} onClick={() => store.update((s) => void (s.person = p.id))}>
-            {p.photo ? <img className="round" src={img(p.photo)} alt="" /> : <span className="round">{tx(p.name)[0]}</span>}
+            <Avatar photo={p.photo} name={tx(p.name)} />
             <span className="flex-1">
               <strong>{tx(p.name)}</strong>
               <br />

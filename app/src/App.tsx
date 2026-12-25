@@ -6,6 +6,9 @@ import { Assistant } from "./screens/Assistant";
 import { Compare } from "./screens/Compare";
 import { History } from "./screens/History";
 import { Saved } from "./screens/Saved";
+import { Deals } from "./screens/Deals";
+import { Offer } from "./screens/Offer";
+import { Owner } from "./screens/Owner";
 import { Home } from "./screens/Home";
 import { Missing } from "./screens/Missing";
 import { PropertyPage } from "./screens/Property";
@@ -31,11 +34,12 @@ export function App() {
         <Route path="/saved" element={<Saved />} />
         <Route path="/compare" element={<Compare />} />
         <Route path="/history/:id" element={<History />} />
-        <Route path="/deals" element={<Placeholder en="Deals" ar="الصفقات" />} />
+        <Route path="/deals" element={<Deals />} />
+        <Route path="/owner" element={<Owner />} />
         <Route path="/account" element={<Account />} />
         <Route path="/verify" element={<Verify />} />
         <Route path="/assistant" element={<Assistant />} />
-        <Route path="/offer/:id" element={<Placeholder en="Choose your term" ar="اختر المدة" />} />
+        <Route path="/offer/:id" element={<Offer />} />
         <Route path="/messages/:id" element={<Placeholder en="Messages" ar="الرسائل" />} />
         <Route path="*" element={<Missing />} />
       </Routes>

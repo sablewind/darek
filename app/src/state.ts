@@ -2,10 +2,13 @@ import { PEOPLE, PROPERTIES, type Person, type PersonId, type Property, type Sit
 import { SUGGESTIONS } from "./assistant";
 import type { HistoryEvent } from "./data/history";
 import type { Text } from "./i18n";
+import { seedBooked, seedOffers } from "./offers";
 import { defaultFilters, type Filters } from "./search";
 import { createStore } from "./store";
 
 export type Group = { id: string; name: Text | string; ids: string[] };
+
+export type Offer = { id: string; property: string; by: PersonId; from: string; to: string; status: "waiting" | "accepted" | "rejected"; sent: string };
 
 export type State = {
   person: PersonId;
@@ -19,6 +22,8 @@ export type State = {
   compare: string[];
   /** History written by what the viewer does in the app. */
   events: HistoryEvent[];
+  offers: Offer[];
+  booked: { property: string; from: string; to: string }[];
   verified: PersonId[];
   /** Changes the viewer made to a demo person's situation. */
   situations: Partial<Record<PersonId, Situation>>;
@@ -32,6 +37,8 @@ const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, vie
   loose: ["p5", "p6"],
   compare: ["p1", "p3", "p4"],
   events: [],
+  offers: seedOffers(new Date()),
+  booked: seedBooked(new Date()),
 });
 
 export const store = createStore<State>("darek-demo-v1", seed);

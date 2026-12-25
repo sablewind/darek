@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
+import { Avatar } from "../components/Avatar";
 import { Icon, Plot } from "../components/icons";
 import { MapView } from "../components/MapView";
 import { Price } from "../components/property";
 import { SaveSheet } from "../components/SaveSheet";
 import { Screen } from "../components/Screen";
-import { OWNERS } from "../data/seed";
 import { details, img } from "../format";
 import { useI18n } from "../i18n";
+import { ownerById } from "../labels";
 import { isSaved } from "../saved";
 import { findProperty, gated, store } from "../state";
 import { Missing } from "./Missing";
@@ -20,7 +21,7 @@ export function PropertyPage() {
   const [saving, setSaving] = useState(false);
   const p = findProperty(state, id);
   if (!p) return <Missing />;
-  const owner = OWNERS.find((o) => o.id === p.owner) ?? OWNERS[0];
+  const owner = ownerById(p.owner);
   const spot: [number, number] = [p.lat, p.lng];
 
   return (
@@ -67,7 +68,7 @@ export function PropertyPage() {
         </div>
       )}
       <div className="card row">
-        {owner.photo ? <img className="round" src={img(owner.photo)} alt="" /> : <span className="round">{tx(owner.name)[0]}</span>}
+        <Avatar photo={owner.photo} name={tx(owner.name)} />
         <div className="flex-1">
           <div className="font-semibold">{tx(owner.name)}</div>
           <div className="muted">{t(`${owner.rating} from ${owner.reviews} reviews`, `${owner.rating} من ${owner.reviews} تقييماً`)}</div>
