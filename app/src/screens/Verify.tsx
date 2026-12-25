@@ -28,7 +28,7 @@ export function Verify() {
       title={t("Verification", "التوثيق")}
       back="/"
       cta={
-        <button className="btn full" onClick={confirm}>
+        <button className="btn full font-normal!" onClick={confirm}>
           {action}
         </button>
       }

@@ -87,9 +87,13 @@ export function Services() {
       })}
       <label className="f">
         {t("Visit date", "تاريخ الزيارة")}
-        <input type="date" min={today()} value={date} onChange={(e) => (setDate(e.target.value), setBooked(false))} />
+        {/* The date reads in the app's language; the phone's own picker sits invisibly on top. */}
+        <span className="date-field">
+          <span aria-hidden="true">{date ? weekdayDate(lang, date) : t("Choose a date", "اختر تاريخاً")}</span>
+          <input type="date" min={today()} value={date} onClick={(e) => e.currentTarget.showPicker?.()} onChange={(e) => (setDate(e.target.value), setBooked(false))} />
+        </span>
       </label>
-      {badDate ? <p className="error">{t("Choose a date from today on.", "اختر تاريخاً من اليوم فصاعداً.")}</p> : <p className="muted">{weekdayDate(lang, date)}</p>}
+      {badDate && <p className="error">{t("Choose a date from today on.", "اختر تاريخاً من اليوم فصاعداً.")}</p>}
       <Link to="/mortgage" className="font-semibold" style={{ color: "var(--primary)" }}>
         {t("Open the mortgage calculator", "افتح حاسبة القرض")}
       </Link>

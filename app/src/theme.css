@@ -167,4 +167,7 @@
   .service.on { border: 2px solid var(--primary); background: var(--tint) }
   .card.instalment { background: var(--night); color: #EFF2F1; border: 0; padding: 24px }
   .figure { font: 800 44px 'Alexandria', 'Readex Pro', sans-serif }
+  .date-field { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 16px }
+  .date-field:focus-within { outline: 3px solid var(--seal); outline-offset: 2px }
+  .date-field input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
 }

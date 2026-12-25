@@ -82,7 +82,7 @@ export function Offer() {
             {t("See your offers", "اعرض عروضك")}
           </Link>
         ) : (
-          <button className="btn full" disabled={!term || taken} onClick={send}>
+          <button className="btn full font-normal!" disabled={!term || taken} onClick={send}>
             {label}
           </button>
         )

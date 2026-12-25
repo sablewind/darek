@@ -40,10 +40,10 @@ function OfferCard({ offer, locked }: { offer: Offer; locked?: boolean }) {
       </div>
       {offer.status === "waiting" ? (
         <div className="row mt-3">
-          <button className="btn flex-1" disabled={locked} onClick={() => setRefused(!acceptOffer(offer.id))}>
+          <button className="btn flex-1 font-normal!" disabled={locked} onClick={() => setRefused(!acceptOffer(offer.id))}>
             {t("Accept offer", "قبول العرض")}
           </button>
-          <button className="btn quiet flex-1" disabled={locked} onClick={() => decideOffer(offer.id, "rejected")}>
+          <button className="btn quiet flex-1 font-normal!" disabled={locked} onClick={() => decideOffer(offer.id, "rejected")}>
             {t("Reject", "رفض")}
           </button>
         </div>

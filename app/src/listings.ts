@@ -15,7 +15,7 @@ export type Draft = {
 export type Missing = Partial<Record<"area" | "price" | "photos" | "pin", true>>;
 
 export const draftOf = (p?: Property): Draft => ({
-  kind: !p || p.type !== "land" ? "home" : "land",
+  kind: !p || p.type === "land" ? "land" : "home",
   deal: p?.deal ?? "rent",
   beds: p?.beds || 2,
   furnished: p?.furnished ?? false,
