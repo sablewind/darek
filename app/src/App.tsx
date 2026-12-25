@@ -3,6 +3,9 @@ import { Screen } from "./components/Screen";
 import { useI18n } from "./i18n";
 import { Account } from "./screens/Account";
 import { Assistant } from "./screens/Assistant";
+import { Compare } from "./screens/Compare";
+import { History } from "./screens/History";
+import { Saved } from "./screens/Saved";
 import { Home } from "./screens/Home";
 import { Missing } from "./screens/Missing";
 import { PropertyPage } from "./screens/Property";
@@ -25,7 +28,9 @@ export function App() {
         <Route path="/" element={<Home />} />
         <Route path="/search" element={<Search />} />
         <Route path="/property/:id" element={<PropertyPage />} />
-        <Route path="/saved" element={<Placeholder en="Saved" ar="المحفوظات" />} />
+        <Route path="/saved" element={<Saved />} />
+        <Route path="/compare" element={<Compare />} />
+        <Route path="/history/:id" element={<History />} />
         <Route path="/deals" element={<Placeholder en="Deals" ar="الصفقات" />} />
         <Route path="/account" element={<Account />} />
         <Route path="/verify" element={<Verify />} />

@@ -1,8 +1,11 @@
 import { PEOPLE, PROPERTIES, type Person, type PersonId, type Property, type Situation } from "./data/seed";
 import { SUGGESTIONS } from "./assistant";
+import type { HistoryEvent } from "./data/history";
 import type { Text } from "./i18n";
 import { defaultFilters, type Filters } from "./search";
 import { createStore } from "./store";
+
+export type Group = { id: string; name: Text | string; ids: string[] };
 
 export type State = {
   person: PersonId;
@@ -10,12 +13,26 @@ export type State = {
   view: "list" | "map";
   /** Questions asked; answers are worked out again when shown. */
   chat: (string | Text)[];
+  groups: Group[];
+  /** Saved but not in a group. */
+  loose: string[];
+  compare: string[];
+  /** History written by what the viewer does in the app. */
+  events: HistoryEvent[];
   verified: PersonId[];
   /** Changes the viewer made to a demo person's situation. */
   situations: Partial<Record<PersonId, Situation>>;
 };
 
-const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, view: "map", verified: ["ahmad"], situations: {}, chat: [SUGGESTIONS[0]] });
+const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, view: "map", verified: ["ahmad"], situations: {}, chat: [SUGGESTIONS[0]],
+  groups: [
+    { id: "near-work", name: { en: "Near work", ar: "قرب العمل" }, ids: ["p1", "p3", "p4"] },
+    { id: "parents", name: { en: "For my parents", ar: "لأهلي" }, ids: ["p9", "p10", "p11", "p12"] },
+  ],
+  loose: ["p5", "p6"],
+  compare: ["p1", "p3", "p4"],
+  events: [],
+});
 
 export const store = createStore<State>("darek-demo-v1", seed);
 

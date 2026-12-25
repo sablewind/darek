@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { SaveSheet } from "../components/SaveSheet";
+import { isSaved } from "../saved";
 import { ListingCard } from "../components/property";
 import { Screen } from "../components/Screen";
 import { Icon } from "../components/icons";
@@ -12,12 +15,14 @@ export function Home() {
   const { t, tx, lang } = useI18n();
   const state = store.use();
   const me = currentPerson(state);
+  const [saving, setSaving] = useState<string | null>(null);
   const feed = rank(allProperties(state), situationOf(state));
   const about = state.situations[me.id] ? describe(situationOf(state)) : me.about;
   return (
     <Screen
       title={t("Darek", "دارَك")}
       tabs
+      overlay={saving && <SaveSheet id={saving} onClose={() => setSaving(null)} />}
       actions={
         <>
           <Link className="round" to="/assistant" aria-label={t("Assistant", "المساعد")}>
@@ -38,7 +43,7 @@ export function Home() {
         </Link>
       </div>
       {feed.map(({ property: p, why }, i) => (
-        <ListingCard key={p.id} p={p} meta={details(p, lang)} why={tx(why)} height={i === 0 ? 230 : 200} />
+        <ListingCard key={p.id} p={p} meta={details(p, lang)} why={tx(why)} height={i === 0 ? 230 : 200} saved={isSaved(state, p.id)} onSave={() => setSaving(p.id)} />
       ))}
     </Screen>
   );

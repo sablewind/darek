@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
-import { Plot } from "../components/icons";
+import { Icon, Plot } from "../components/icons";
 import { MapView } from "../components/MapView";
 import { Price } from "../components/property";
+import { SaveSheet } from "../components/SaveSheet";
 import { Screen } from "../components/Screen";
 import { OWNERS } from "../data/seed";
 import { details, img } from "../format";
 import { useI18n } from "../i18n";
+import { isSaved } from "../saved";
 import { findProperty, gated, store } from "../state";
 import { Missing } from "./Missing";
 
@@ -15,6 +17,7 @@ export function PropertyPage() {
   const { id } = useParams();
   const state = store.use();
   const [shot, setShot] = useState(0);
+  const [saving, setSaving] = useState(false);
   const p = findProperty(state, id);
   if (!p) return <Missing />;
   const owner = OWNERS.find((o) => o.id === p.owner) ?? OWNERS[0];
@@ -24,6 +27,7 @@ export function PropertyPage() {
     <Screen
       title={t("Property", "العقار")}
       back="/"
+      overlay={saving && <SaveSheet id={p.id} onClose={() => setSaving(false)} />}
       cta={
         <Link className="btn full" to={gated(state, p.deal === "rent" ? `/offer/${p.id}` : `/messages/${p.id}`)}>
           {p.deal === "rent" ? t("Pick dates and send an offer", "اختر التواريخ وأرسل عرضاً") : t("Message the owner", "راسِل المالك")}
@@ -38,6 +42,9 @@ export function PropertyPage() {
       </button>
       <div className="row between">
         <Price value={p.price} per={p.deal === "rent"} />
+        <button className="round save" aria-label={t("Save", "حفظ")} aria-pressed={isSaved(state, p.id)} onClick={() => setSaving(true)}>
+          <Icon name="heart" size={20} />
+        </button>
       </div>
       <div>
         <h2 className="text-[22px]">{tx(p.title)}</h2>
@@ -75,7 +82,7 @@ export function PropertyPage() {
         <Link className="btn quiet flex-1" to={`/history/${p.id}`}>
           {t("History", "السجل")}
         </Link>
-        <Link className="btn quiet flex-1" to="/compare">
+        <Link className="btn quiet flex-1" to={`/compare?add=${p.id}`}>
           {t("Compare", "قارن")}
         </Link>
       </div>

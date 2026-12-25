@@ -29,6 +29,8 @@ export type Property = {
   featured?: boolean;
 };
 
+export const pricePerMetre = (p: Property) => (p.price / p.area).toFixed(2);
+
 export type Owner = { id: string; name: Text; rating: number; reviews: number; photo?: string };
 
 export const OWNERS: Owner[] = [
