@@ -14,3 +14,9 @@ test("AC-01.6 release workflow attaches a versioned APK and the page links to it
   await page.goto("/showcase.html");
   await expect(page.getByRole("link", { name: "Download the APK" })).toHaveAttribute("href", apk);
 });
+
+// A secret piped from Windows PowerShell can start with a byte-order mark.
+test("AC-01.6 the signing key decodes despite stray bytes", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/release.yml", import.meta.url), "utf8");
+  expect(workflow).toContain("base64 --decode --ignore-garbage");
+});
