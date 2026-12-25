@@ -34,10 +34,12 @@
       "approvedAt": "2026-12-25T16:26:57.928Z"
     },
     "5": {
-      "status": "drafting"
+      "status": "approved",
+      "approvedAt": "2026-12-25T19:31:08.916Z"
     },
     "6": {
-      "status": "drafting"
+      "status": "approved",
+      "approvedAt": "2026-12-25T19:31:09.434Z"
     },
     "D": {
       "status": "approved",
@@ -45,5 +47,5 @@
       "by": "scale"
     }
   },
-  "updated": "2026-12-25T18:37:14.928Z"
+  "updated": "2026-12-25T19:31:09.434Z"
 }

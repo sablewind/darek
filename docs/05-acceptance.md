@@ -1,8 +1,8 @@
 ---
 id: acceptance
 version: 1
-status: draft
-approved_at:
+status: approved
+approved_at: 2026-12-25
 depends_on: docs/04-plan.md
 ---
 
