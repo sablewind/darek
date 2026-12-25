@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/sablewind/darek/compare/v0.2.2...v0.3.0) (2026-12-25)
+
+
+### Features
+
+* buy listings, recommendations from verification and a benefits side panel (T-012) ([4c8ed51](https://github.com/sablewind/darek/commit/4c8ed5143534946f3cfb98fef9fb6754bc56a47c))
+
+
+### Bug Fixes
+
+* keep the preview from personalising other people, and clear bedroom filter from the sale option (T-012) ([a2b580a](https://github.com/sablewind/darek/commit/a2b580ae1077c9e96069e4fc4ced4b225234873f))
+
 ## [0.2.2](https://github.com/sablewind/darek/compare/v0.2.1...v0.2.2) (2026-12-25)
 
 
