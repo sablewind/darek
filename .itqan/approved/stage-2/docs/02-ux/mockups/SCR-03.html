@@ -1,0 +1,76 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darek Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>var q=new URLSearchParams(location.search),h=document.documentElement;if(q.get('lang')==='ar'){h.lang='ar';h.dir='rtl'}if(q.get('theme'))h.dataset.theme=q.get('theme')</script>
+<style>
+:root{--ground:#EFF2F1;--surface:#FFFFFF;--ink:#0E2327;--ink-fixed:#0E2327;--muted:#475D61;--line:#D5DEDC;--primary:#0B5C63;--on-primary:#FFFFFF;--tint:#DCEDEB;--seal:#F2B544;--ok:#1C6E40;--danger:#A9342A;--night:#0A2529}
+[data-theme=dark]{--ground:#0A1A1D;--surface:#12282C;--ink:#E9F1EF;--muted:#A3B9B8;--line:#26444A;--primary:#63CDD1;--on-primary:#06181B;--tint:#17393D;--ok:#6FD39B;--danger:#FF9A8D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Readex Pro',system-ui,sans-serif;background:var(--ground);color:var(--ink);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:'Alexandria','Readex Pro',sans-serif;line-height:1.25;letter-spacing:-.01em}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{letter-spacing:0;line-height:1.45}
+[lang=en] .ar,[lang=ar] .en{display:none}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+a.btn{font:inherit}
+a.round{color:inherit}
+button,a.btn{cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:1.5px solid var(--primary);background:var(--primary);color:var(--on-primary);font-weight:600}
+.btn.quiet{background:transparent;color:var(--primary)}
+.btn.full{width:100%}
+.verified{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.plot{color:var(--muted);flex:none}
+.unverified{display:inline-block;font-size:14px;color:var(--danger);border:1px dashed currentColor;border-radius:6px;padding:2px 8px}
+.muted{color:var(--muted);font-size:14px}
+.round.save{color:var(--ink)}
+.photo{color:var(--ink)}
+.livemap{border-radius:20px;overflow:hidden;z-index:0;background:var(--tint);direction:ltr}
+.leaflet-marker-icon.pinlbl{display:grid!important;background:var(--primary);color:var(--on-primary);border-radius:999px;font:700 14px 'Readex Pro';place-items:center}
+.leaflet-marker-icon.pinlbl.on{background:var(--seal);color:var(--ink-fixed)}
+body{display:flex;justify-content:center}
+.phone{width:100%;max-width:390px;height:100vh;max-height:844px;display:flex;flex-direction:column;background:var(--ground);overflow:hidden;position:relative}
+@media(min-width:600px){body{padding:24px;min-height:100vh;align-items:center}.phone{border-radius:32px;border:8px solid var(--night);height:844px}}
+.top{display:flex;align-items:center;gap:12px;padding:16px 20px 12px}
+.top h1{font-size:22px;flex:1}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none;overflow:hidden}
+.round img{width:100%;height:100%;object-fit:cover}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.scroll{flex:1;overflow:auto;padding:0 20px 20px;display:flex;flex-direction:column;gap:16px;scrollbar-width:none}
+.scroll>*{flex:none}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:8px 4px 12px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:var(--muted);text-decoration:none;min-height:48px;justify-content:center}
+nav a[aria-current]{color:var(--primary);font-weight:600}
+.cta{padding:12px 20px 20px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px}
+.photo{border-radius:20px;overflow:hidden;position:relative;background:var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .tag{position:absolute;inset-inline-start:12px;bottom:12px;background:var(--surface);border-radius:12px;padding:4px 10px 4px 6px}
+.photo .save{position:absolute;inset-inline-end:12px;top:12px}
+.price{font-family:'Alexandria';font-size:22px;font-weight:700}
+.price small{font:400 14px 'Readex Pro';color:var(--muted);margin-inline-start:4px}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.card{background:var(--surface);border-radius:18px;border:1px solid var(--line);padding:14px}
+.why{display:flex;gap:8px;align-items:flex-start;background:var(--tint);border-radius:12px;padding:8px 12px;font-size:14px}
+.chips{display:flex;gap:8px;overflow:auto;scrollbar-width:none;flex:none}
+.chip{white-space:nowrap;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.thumb{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
+label.f{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+label.f input,label.f select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 14px;color:var(--ink);font-size:16px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:40px;border:0;border-radius:10px;background:transparent;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:14px;position:relative;padding-bottom:20px}
+.step:not(:last-child)::before{content:"";position:absolute;inset-inline-start:15px;top:32px;bottom:0;width:2px;background:var(--line)}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none;font-size:14px;font-weight:600;z-index:1}
+.done .dot{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.now .dot{border-color:var(--seal);background:var(--seal);color:var(--ink-fixed)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.best{font-weight:700;background:var(--tint)}</style></head><body><main class="phone"><header class="top"><h1><span class="en">Search</span><span class="ar">بحث</span></h1></header><div class="scroll">
+  <label class="f"><input aria-label="Search by area" value="" placeholder="Abdoun, Sweifieh, Jabal Amman…"></label>
+  <div class="chips"><button class="chip" aria-pressed="true"><span class="en">Rent</span><span class="ar">للإيجار</span></button><button class="chip" aria-pressed="true"><span class="en">2 bedrooms</span><span class="ar">غرفتان</span></button><button class="chip"><span class="en">Price</span><span class="ar">السعر</span></button><button class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="en">Filters</span><span class="ar">تصفية</span></button></div>
+  <div class="row between"><span class="muted"><span class="en">5 properties</span><span class="ar">5 عقارات</span></span><div class="seg" style="width:180px"><button aria-pressed="false"><span class="en">List</span><span class="ar">قائمة</span></button><button aria-pressed="true"><span class="en">Map</span><span class="ar">خريطة</span></button></div></div>
+  <div class="livemap" id="m3" style="height:380px" role="img" aria-label="Map of Abdoun, Amman"></div><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var m=L.map('m3',{zoomControl:false}).setView([31.9465,35.8855],14);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri'}).addTo(m);[[0.006,-0.008,"380"],[0.008,0.004,"420"],[0,0,"450",1],[-0.004,0.009,"900"],[-0.007,-0.006,"550"]].forEach(function(p){L.marker([31.9465+p[0],35.8855+p[1]],{icon:L.divIcon({className:'pinlbl'+(p[3]?' on':''),html:p[2],iconSize:[54,30]})}).addTo(m)})})()</script>
+  <a class="card row" style="text-decoration:none;color:inherit" href="SCR-04.html"><img class="thumb" src="img/living.webp" alt=""><div><div class="price">450<small><span class="en">JOD a month</span><span class="ar">د.أ شهرياً</span></small></div><div><span class="en">Abdoun, 2 bed</span><span class="ar">عبدون، غرفتان</span></div><span class="verified"><svg class="plot" width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M2 14 17 9M31 4 28 13M41 30l6 2M12 39 9 46M3 27l9-2" stroke="currentColor" stroke-width="1" opacity=".55" fill="none"/><path d="M14 11 36 15 39 33 11 38z" fill="var(--seal)" stroke="var(--ink-fixed)" stroke-width="1.5"/><text x="25" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-fixed)" font-family="Readex Pro">214</text></svg><span><span class="en">Verified owner</span><span class="ar">مالك موثّق</span></span></span></div></a></div><nav><a href="SCR-02.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span class="en">Home</span><span class="ar">الرئيسية</span></a><a href="SCR-03.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4"/></svg><span class="en">Search</span><span class="ar">بحث</span></a><a href="SCR-07.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4C4 6.5 6.2 5 8.3 5c1.6 0 3 .9 3.7 2.2C12.7 5.900 14.100 5 15.700 5 17.800 5 20 6.500 20 9.600 20 15.400 12 20 12 20Z"/></svg><span class="en">Saved</span><span class="ar">المحفوظات</span></a><a href="SCR-12.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span class="en">Deals</span><span class="ar">الصفقات</span></a><a href="SCR-18.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c1-4 4.500-6 8-6s7 2 8 6"/></svg><span class="en">Account</span><span class="ar">حسابي</span></a></nav></main></body></html>

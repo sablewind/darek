@@ -1,0 +1,82 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Values mirror docs/02-ux/tokens.json (checked by tokens.test.ts). */
+:root {
+  --ground: #EFF2F1;
+  --surface: #FFFFFF;
+  --ink: #0E2327;
+  --ink-fixed: #0E2327;
+  --muted: #475D61;
+  --line: #D5DEDC;
+  --primary: #0B5C63;
+  --on-primary: #FFFFFF;
+  --tint: #DCEDEB;
+  --seal: #F2B544;
+  --success: #1C6E40;
+  --danger: #A9342A;
+  --night: #0A2529;
+  --on-night: #EAF2F1;
+  --on-night-muted: #B5CCCB;
+}
+[data-theme=dark] {
+  --ground: #0A1A1D;
+  --surface: #12282C;
+  --ink: #E9F1EF;
+  --muted: #A3B9B8;
+  --line: #26444A;
+  --primary: #63CDD1;
+  --on-primary: #06181B;
+  --tint: #17393D;
+  --success: #6FD39B;
+  --danger: #FF9A8D;
+  color-scheme: dark;
+}
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { font-family: 'Readex Pro', system-ui, sans-serif; background: var(--ground); color: var(--ink); font-size: 16px; line-height: 1.5 }
+  h1, h2, h3 { font-family: 'Alexandria', 'Readex Pro', sans-serif; line-height: 1.25; letter-spacing: -.01em }
+  [lang=ar] h1, [lang=ar] h2, [lang=ar] h3 { letter-spacing: 0; line-height: 1.45 }
+  img { display: block; max-width: 100% }
+  button, input, select, textarea { font: inherit; color: inherit }
+  a { color: inherit }
+  button, a.btn { cursor: pointer; text-decoration: none }
+  :focus-visible { outline: 3px solid var(--seal); outline-offset: 2px }
+  [hidden] { display: none !important }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 14px; border: 1.5px solid var(--primary); background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none }
+  a.btn { color: var(--on-primary) }
+  .btn.quiet { background: transparent; color: var(--primary) }
+  .btn.full { width: 100% }
+  .verified { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink) }
+  .plot { color: var(--muted); flex: none }
+  .unverified { display: inline-block; font-size: 14px; color: var(--danger); border: 1px dashed currentColor; border-radius: 6px; padding: 2px 8px }
+  .muted { color: var(--muted); font-size: 14px }
+  .livemap { border-radius: 20px; overflow: hidden; z-index: 0; background: var(--tint); direction: ltr }
+  .leaflet-marker-icon.pinlbl { display: grid !important; background: var(--primary); color: var(--on-primary); border-radius: 999px; font: 700 14px 'Readex Pro'; place-items: center }
+  .leaflet-marker-icon.pinlbl.on { background: var(--seal); color: var(--ink-fixed) }
+
+  body.app { display: flex; justify-content: center }
+  body.app #root { display: contents }
+  .phone { width: 100%; max-width: 390px; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--ground); overflow: hidden; position: relative }
+  @media (min-width: 600px) {
+    body.app { padding: 24px; min-height: 100vh; align-items: center }
+    .phone { border-radius: 32px; border: 8px solid var(--night); height: 844px; max-height: calc(100vh - 48px) }
+  }
+  .top { display: flex; align-items: center; gap: 12px; padding: 16px 20px 12px }
+  .top h1 { font-size: 22px; flex: 1 }
+  .round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; flex: none; overflow: hidden; padding: 0; font-weight: 700 }
+  .round img, img.round { width: 100%; height: 100%; object-fit: cover }
+  img.round { width: 44px; height: 44px }
+  [dir=rtl] .flip { display: inline-block; transform: scaleX(-1) }
+  .scroll { flex: 1; overflow: auto; padding: 0 20px 20px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: none }
+  .scroll > * { flex: none }
+  nav { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding: 8px 4px 12px }
+  nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 14px; color: var(--muted); text-decoration: none; min-height: 48px; justify-content: center }
+  nav a[aria-current] { color: var(--primary); font-weight: 600 }
+  .cta { padding: 12px 20px 20px; background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 10px }
+}

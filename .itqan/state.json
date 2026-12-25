@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "mode": "guided",
+  "scale": "demo",
+  "inputs": [
+    {
+      "file": "docs/input/vision.md",
+      "type": "vision",
+      "source": "written from owner's feature list, values, prototype and Figma"
+    }
+  ],
+  "inputRuling": "no conflict",
+  "stages": {
+    "0": {
+      "status": "approved",
+      "skipped": true,
+      "by": "scale"
+    },
+    "1": {
+      "status": "approved",
+      "approvedAt": "2026-12-25T16:10:21.014Z"
+    },
+    "2": {
+      "status": "approved",
+      "approvedAt": "2026-12-25T16:25:44.973Z"
+    },
+    "3": {
+      "status": "approved",
+      "skipped": true,
+      "by": "scale"
+    },
+    "4": {
+      "status": "approved",
+      "approvedAt": "2026-12-25T16:26:57.928Z"
+    },
+    "5": {
+      "status": "drafting"
+    },
+    "6": {
+      "status": "pending"
+    },
+    "D": {
+      "status": "approved",
+      "skipped": true,
+      "by": "scale"
+    }
+  },
+  "updated": "2026-12-25T16:26:58.115Z"
+}

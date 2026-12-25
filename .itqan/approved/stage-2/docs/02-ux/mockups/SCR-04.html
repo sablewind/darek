@@ -1,0 +1,79 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Darek Property</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>var q=new URLSearchParams(location.search),h=document.documentElement;if(q.get('lang')==='ar'){h.lang='ar';h.dir='rtl'}if(q.get('theme'))h.dataset.theme=q.get('theme')</script>
+<style>
+:root{--ground:#EFF2F1;--surface:#FFFFFF;--ink:#0E2327;--ink-fixed:#0E2327;--muted:#475D61;--line:#D5DEDC;--primary:#0B5C63;--on-primary:#FFFFFF;--tint:#DCEDEB;--seal:#F2B544;--ok:#1C6E40;--danger:#A9342A;--night:#0A2529}
+[data-theme=dark]{--ground:#0A1A1D;--surface:#12282C;--ink:#E9F1EF;--muted:#A3B9B8;--line:#26444A;--primary:#63CDD1;--on-primary:#06181B;--tint:#17393D;--ok:#6FD39B;--danger:#FF9A8D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Readex Pro',system-ui,sans-serif;background:var(--ground);color:var(--ink);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:'Alexandria','Readex Pro',sans-serif;line-height:1.25;letter-spacing:-.01em}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{letter-spacing:0;line-height:1.45}
+[lang=en] .ar,[lang=ar] .en{display:none}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+a.btn{font:inherit}
+a.round{color:inherit}
+button,a.btn{cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:1.5px solid var(--primary);background:var(--primary);color:var(--on-primary);font-weight:600}
+.btn.quiet{background:transparent;color:var(--primary)}
+.btn.full{width:100%}
+.verified{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.plot{color:var(--muted);flex:none}
+.unverified{display:inline-block;font-size:14px;color:var(--danger);border:1px dashed currentColor;border-radius:6px;padding:2px 8px}
+.muted{color:var(--muted);font-size:14px}
+.round.save{color:var(--ink)}
+.photo{color:var(--ink)}
+.livemap{border-radius:20px;overflow:hidden;z-index:0;background:var(--tint);direction:ltr}
+.leaflet-marker-icon.pinlbl{display:grid!important;background:var(--primary);color:var(--on-primary);border-radius:999px;font:700 14px 'Readex Pro';place-items:center}
+.leaflet-marker-icon.pinlbl.on{background:var(--seal);color:var(--ink-fixed)}
+body{display:flex;justify-content:center}
+.phone{width:100%;max-width:390px;height:100vh;max-height:844px;display:flex;flex-direction:column;background:var(--ground);overflow:hidden;position:relative}
+@media(min-width:600px){body{padding:24px;min-height:100vh;align-items:center}.phone{border-radius:32px;border:8px solid var(--night);height:844px}}
+.top{display:flex;align-items:center;gap:12px;padding:16px 20px 12px}
+.top h1{font-size:22px;flex:1}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none;overflow:hidden}
+.round img{width:100%;height:100%;object-fit:cover}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.scroll{flex:1;overflow:auto;padding:0 20px 20px;display:flex;flex-direction:column;gap:16px;scrollbar-width:none}
+.scroll>*{flex:none}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:8px 4px 12px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:var(--muted);text-decoration:none;min-height:48px;justify-content:center}
+nav a[aria-current]{color:var(--primary);font-weight:600}
+.cta{padding:12px 20px 20px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px}
+.photo{border-radius:20px;overflow:hidden;position:relative;background:var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .tag{position:absolute;inset-inline-start:12px;bottom:12px;background:var(--surface);border-radius:12px;padding:4px 10px 4px 6px}
+.photo .save{position:absolute;inset-inline-end:12px;top:12px}
+.price{font-family:'Alexandria';font-size:22px;font-weight:700}
+.price small{font:400 14px 'Readex Pro';color:var(--muted);margin-inline-start:4px}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.card{background:var(--surface);border-radius:18px;border:1px solid var(--line);padding:14px}
+.why{display:flex;gap:8px;align-items:flex-start;background:var(--tint);border-radius:12px;padding:8px 12px;font-size:14px}
+.chips{display:flex;gap:8px;overflow:auto;scrollbar-width:none;flex:none}
+.chip{white-space:nowrap;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.thumb{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
+label.f{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+label.f input,label.f select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 14px;color:var(--ink);font-size:16px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:40px;border:0;border-radius:10px;background:transparent;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:14px;position:relative;padding-bottom:20px}
+.step:not(:last-child)::before{content:"";position:absolute;inset-inline-start:15px;top:32px;bottom:0;width:2px;background:var(--line)}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none;font-size:14px;font-weight:600;z-index:1}
+.done .dot{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.now .dot{border-color:var(--seal);background:var(--seal);color:var(--ink-fixed)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.best{font-weight:700;background:var(--tint)}</style></head><body><main class="phone"><header class="top"><a class="round" href="SCR-02.html" aria-label="Back"><span class="flip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></a><h1><span class="en">Property</span><span class="ar">العقار</span></h1></header><div class="scroll">
+  <div class="photo" style="height:270px;margin:0"><img src="img/living.webp" alt="Living room"><span class="tag">1 / 8</span></div>
+  <div class="row between"><div class="price">450<small><span class="en">JOD a month</span><span class="ar">د.أ شهرياً</span></small></div><span class="round"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4C4 6.5 6.2 5 8.3 5c1.6 0 3 .9 3.7 2.2C12.7 5.900 14.100 5 15.700 5 17.800 5 20 6.500 20 9.600 20 15.400 12 20 12 20Z"/></svg></span></div>
+  <div><h2 style="font-size:22px"><span class="en">Two-bedroom flat in Abdoun</span><span class="ar">شقة بغرفتين في عبدون</span></h2><div class="muted"><span class="en">2 bed, 1 bath, 110 m², third floor, furnished</span><span class="ar">غرفتان، حمام، 110 م²، الطابق الثالث، مفروشة</span></div></div>
+  <div class="card row"><svg class="plot" width="72" height="72" viewBox="0 0 48 48" aria-hidden="true"><path d="M2 14 17 9M31 4 28 13M41 30l6 2M12 39 9 46M3 27l9-2" stroke="currentColor" stroke-width="1" opacity=".55" fill="none"/><path d="M14 11 36 15 39 33 11 38z" fill="var(--seal)" stroke="var(--ink-fixed)" stroke-width="1.5"/><text x="25" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-fixed)" font-family="Readex Pro">214</text></svg><div><div style="font-weight:600"><span class="en">Ownership checked</span><span class="ar">الملكية موثّقة</span></div><div class="muted"><span class="en">Basin 7, plot 214. Owner identity and title deed matched.</span><span class="ar">حوض 7، قطعة 214. طُوبقت هوية المالك مع سند التسجيل.</span></div></div></div>
+  <div class="card row"><img class="round" src="img/ahmad.webp" alt=""><div style="flex:1"><div style="font-weight:600"><span class="en">Ahmad Al-Abbadi</span><span class="ar">أحمد العبادي</span></div><div class="muted"><span class="en">4.8 from 12 reviews</span><span class="ar">4.8 من 12 تقييماً</span></div></div><a class="btn quiet" href="SCR-13.html"><span class="en">Message</span><span class="ar">راسِل</span></a></div>
+  <h3 style="font-size:18px"><span class="en">From above</span><span class="ar">من الأعلى</span></h3>
+  <div class="livemap" id="m4" style="height:180px" role="img" aria-label="Satellite view of Abdoun, Amman"></div><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>(function(){var m=L.map('m4',{zoomControl:false}).setView([31.9465,35.8855],17);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, Maxar'}).addTo(m);[[0,0,"●",1]].forEach(function(p){L.marker([31.9465+p[0],35.8855+p[1]],{icon:L.divIcon({className:'pinlbl'+(p[3]?' on':''),html:p[2],iconSize:[54,30]})}).addTo(m)})})()</script>
+  <div class="row"><a class="btn quiet" style="flex:1" href="SCR-09.html"><span class="en">History</span><span class="ar">السجل</span></a><a class="btn quiet" style="flex:1" href="SCR-08.html"><span class="en">Compare</span><span class="ar">قارن</span></a></div></div><div class="cta"><a class="btn full" href="SCR-10.html"><span class="en">Pick dates and send an offer</span><span class="ar">اختر التواريخ وأرسل عرضاً</span></a></div></main></body></html>
