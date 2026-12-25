@@ -28,3 +28,4 @@ T-009 done 1a2ce65
 T-010 doing
 T-010 verify: cd app && npx playwright test -g "AC-01\.[1-5]" -> 5 passed; suite: vitest 22 passed, playwright 31 passed; npm run build builds both pages
 T-010 done 666b758
+T-010 follow-up d8cc9ab: screenshot comparison fixes; vitest 22 passed, playwright 31 passed
