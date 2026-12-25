@@ -92,3 +92,10 @@ test("AC-02.5 the map of homes for sale shows every pin", async ({ page }) => {
     })
     .toBe(16);
 });
+
+test("AC-02.5 choosing For sale in the filters also lists every sale", async ({ page }) => {
+  await page.goto("/#/search");
+  await page.getByRole("button", { name: "Filters" }).click();
+  await page.getByLabel("Rent or sale").selectOption("sale");
+  await expect(page.getByTestId("result-count")).toHaveText("16 properties");
+});

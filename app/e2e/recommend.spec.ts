@@ -49,3 +49,11 @@ test("AC-03.3 verification alone personalises the feed, without saying what was 
   await expect(first).toContainText(/near your university/i);
   await expect(page.getByText(/passport|From your/i)).toHaveCount(0);
 });
+
+test("AC-03.3 the preview address does not personalise another person's feed", async ({ page }) => {
+  await page.goto("/#/account");
+  await page.getByRole("button", { name: /Daniel/ }).click();
+  await page.goto("/?preview=1#/");
+  await expect(page.getByRole("article").first()).toBeVisible();
+  await expect(page.getByText(/near your university/i)).toHaveCount(0);
+});

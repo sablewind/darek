@@ -6,6 +6,7 @@ import { ListingCard } from "../components/property";
 import { Screen } from "../components/Screen";
 import { Icon } from "../components/icons";
 import { details, img } from "../format";
+import { PEOPLE } from "../data/seed";
 import { useI18n } from "../i18n";
 import { general, rank } from "../rank";
 import { allProperties, currentPerson, isVerified, situationOf, store } from "../state";
@@ -16,8 +17,8 @@ export function Home() {
   const me = currentPerson(state);
   const [saving, setSaving] = useState<string | null>(null);
   const deal = state.homeDeal ?? "rent";
-  // Verification is where the app learns about a person; the showcase preview shows a verified one.
-  const known = isVerified(state) || new URLSearchParams(location.search).has("preview");
+  // Verification is where the app learns about a person. The showcase picture shows the default one as verified.
+  const known = isVerified(state) || (me.id === PEOPLE[0].id && new URLSearchParams(location.search).has("preview"));
   const feed = known
     ? rank(allProperties(state), situationOf(state), deal)
     : general(allProperties(state), deal).map((property) => ({ property, why: null }));

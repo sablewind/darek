@@ -77,7 +77,7 @@ export function Showcase() {
             </div>
             <div className="phonewrap">
               <Plot no="214" size={96} />
-              <Device route="" title={t("Darek home screen", "الشاشة الرئيسية لدارَك")} eager verified />
+              <Device route="" title={t("Darek home screen", "الشاشة الرئيسية لدارَك")} preview eager verified />
             </div>
           </div>
         </section>

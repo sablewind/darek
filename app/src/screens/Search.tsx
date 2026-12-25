@@ -26,6 +26,8 @@ export function Search() {
   const found = filterProperties(allProperties(state), filters);
   const selected = found.find((p) => p.id === picked) ?? found[0];
   const set = (change: Partial<Filters>) => store.update((s) => void Object.assign(s.filters, change));
+  // Sale listings vary in size, so choosing Buy clears the rental bedroom filter.
+  const chooseDeal = (deal: Filters["deal"]) => set(deal === "sale" ? { deal, beds: 0, type: "any", maxPrice: null } : { deal, maxPrice: null });
   const chip = (on: boolean, label: React.ReactNode, onClick: () => void) => (
     <button className="chip" aria-pressed={on} onClick={onClick}>
       {label}
@@ -47,11 +49,10 @@ export function Search() {
         />
       </label>
       <div className="seg">
-        <button aria-pressed={filters.deal === "rent"} onClick={() => set({ deal: "rent", maxPrice: null })}>
+        <button aria-pressed={filters.deal === "rent"} onClick={() => chooseDeal("rent")}>
           {t("Rent", "إيجار")}
         </button>
-        {/* Sale listings vary in size, so the rental bedroom filter is cleared. */}
-        <button aria-pressed={filters.deal === "sale"} onClick={() => set({ deal: "sale", beds: 0, type: "any", maxPrice: null })}>
+        <button aria-pressed={filters.deal === "sale"} onClick={() => chooseDeal("sale")}>
           {t("Buy", "شراء")}
         </button>
       </div>
@@ -67,7 +68,7 @@ export function Search() {
         <div className="card flex flex-col gap-3">
           <label className="f">
             {t("Rent or sale", "إيجار أو بيع")}
-            <select value={filters.deal} onChange={(e) => set({ deal: e.target.value as Filters["deal"] })}>
+            <select value={filters.deal} onChange={(e) => chooseDeal(e.target.value as Filters["deal"])}>
               <option value="any">{t("Both", "الاثنان")}</option>
               <option value="rent">{t("For rent", "للإيجار")}</option>
               <option value="sale">{t("For sale", "للبيع")}</option>
