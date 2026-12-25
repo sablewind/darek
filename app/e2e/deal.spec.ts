@@ -83,3 +83,30 @@ test("AC-07.5 no platform fee amount is shown", async ({ page }) => {
   await expect(main).toContainText("Any service fee is shown before you confirm.");
   expect(await main.innerText()).not.toMatch(/fee[^.\n]*\d|\d[^.\n]*fee|%/i);
 });
+
+test("AC-07.2 a review and a dispute on an active deal are logged", async ({ page }) => {
+  await openDeal(page);
+  const before = await log(page).count();
+  await page.getByRole("link", { name: "Review or report a problem" }).click();
+  await expect(page.getByRole("heading", { name: /Ahmad/ })).toBeVisible();
+  await page.getByRole("button", { name: "4 stars" }).click();
+  await page.getByRole("textbox", { name: "What should others know?" }).fill("Honest and on time.");
+  await page.getByRole("button", { name: "Publish review" }).click();
+  await page.getByRole("button", { name: "Report a problem" }).click();
+  await page.getByRole("textbox", { name: "What went wrong?" }).fill("The heater does not work.");
+  await page.getByRole("button", { name: "Send the report" }).click();
+  await page.getByRole("link", { name: "Back" }).click();
+  await expect(log(page)).toHaveCount(before + 2);
+  await expect(log(page).first()).toContainText("problem reported");
+  await expect(log(page).nth(1)).toContainText("review published");
+});
+
+test("AC-06.1 an owner is not offered to send an offer", async ({ page }) => {
+  await page.goto("/#/account");
+  await page.getByRole("button", { name: /Ahmad/ }).click();
+  await page.goto("/#/property/p1");
+  await expect(page.getByRole("link", { name: /send an offer/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Switch to a home seeker to continue" })).toBeVisible();
+  await page.goto("/#/offer/p1");
+  await expect(page.getByRole("button", { name: /^Send offer/ })).toHaveCount(0);
+});

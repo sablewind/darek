@@ -10,7 +10,7 @@ import { details, img } from "../format";
 import { useI18n } from "../i18n";
 import { ownerById } from "../labels";
 import { isSaved } from "../saved";
-import { findProperty, gated, store } from "../state";
+import { currentPerson, findProperty, gated, store } from "../state";
 import { Missing } from "./Missing";
 
 export function PropertyPage() {
@@ -30,9 +30,15 @@ export function PropertyPage() {
       back="/"
       overlay={saving && <SaveSheet id={p.id} onClose={() => setSaving(false)} />}
       cta={
-        <Link className="btn full" to={gated(state, p.deal === "rent" ? `/offer/${p.id}` : `/messages/${p.id}`)}>
-          {p.deal === "rent" ? t("Pick dates and send an offer", "اختر التواريخ وأرسل عرضاً") : t("Message the owner", "راسِل المالك")}
-        </Link>
+        currentPerson(state).role === "owner" ? (
+          <Link className="btn full" to="/account">
+            {t("Switch to a home seeker to continue", "بدّل إلى باحث عن سكن للمتابعة")}
+          </Link>
+        ) : (
+          <Link className="btn full" to={gated(state, p.deal === "rent" ? `/offer/${p.id}` : `/messages/${p.id}`)}>
+            {p.deal === "rent" ? t("Pick dates and send an offer", "اختر التواريخ وأرسل عرضاً") : t("Message the owner", "راسِل المالك")}
+          </Link>
+        )
       }
     >
       <button className="photo" style={{ height: 270 }} onClick={() => setShot((shot + 1) % p.photos.length)} aria-label={t("Next photo", "الصورة التالية")}>

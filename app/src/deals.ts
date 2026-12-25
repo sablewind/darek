@@ -97,13 +97,17 @@ export function sendMessage(seeker: PersonId, property: string, from: Message["f
 }
 
 export function publishReview(deal: string, stars: number, text: string) {
-  store.update((s) => void s.reviews.unshift({ deal, by: s.person, stars, text, at: now().slice(0, 10) }));
+  store.update((s) => {
+    s.reviews.unshift({ deal, by: s.person, stars, text, at: now().slice(0, 10) });
+    s.deals.find((d) => d.id === deal)?.log.unshift({ at: now(), text: { en: "review published", ar: "نشر التقييم" } });
+  });
 }
 
-export function fileDispute(property: string, text: string) {
+export function fileDispute(deal: string, property: string, text: string) {
   store.update((s) => {
     const at = now().slice(0, 10);
     s.disputes.unshift({ id: `x${Date.now().toString(36)}`, property, by: s.person, at, status: "review", text });
+    s.deals.find((d) => d.id === deal)?.log.unshift({ at: now(), text: { en: "problem reported", ar: "الإبلاغ عن مشكلة" } });
     s.events.push({ property, kind: "dispute", from: at, note: { en: "Dispute, under review", ar: "نزاع قيد المراجعة" } });
   });
 }

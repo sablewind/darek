@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Navigate, Link, useNavigate, useParams } from "react-router";
 import { Screen } from "../components/Screen";
 import { addDays, dayMonth, endOfTerm, fromIso, monthsFrom, monthYear, today, toIso, type Term } from "../dates";
 import { num } from "../format";
 import { useI18n } from "../i18n";
 import { monthsLabel } from "../labels";
 import { bookedTerms, isTaken, sendOffer } from "../offers";
-import { findProperty, gated, isVerified, store, type State } from "../state";
+import { currentPerson, findProperty, gated, isVerified, store, type State } from "../state";
 import { Missing } from "./Missing";
 
 const PRESETS = [
@@ -37,6 +37,7 @@ export function Offer() {
   });
   const [sent, setSent] = useState<Term | null>(null);
   if (!p || p.deal !== "rent") return <Missing />;
+  if (currentPerson(state).role === "owner") return <Navigate to={`/property/${p.id}`} replace />;
 
   const booked = bookedTerms(state, p.id);
   const first = fromIso(month);

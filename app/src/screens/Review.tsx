@@ -39,7 +39,7 @@ export function Review() {
     if ((review && !stars) || !text.trim()) return;
     if (!isVerified(state)) return navigate(gated(state, `/review/${deal!.id}`));
     if (review) publishReview(deal!.id, stars, text.trim());
-    else fileDispute(deal!.property, text.trim());
+    else fileDispute(deal!.id, deal!.property, text.trim());
     setStars(0);
     setText("");
     setTried(false);
