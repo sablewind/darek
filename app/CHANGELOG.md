@@ -1,0 +1,14 @@
+# Changelog
+
+## [0.2.0](https://github.com/sablewind/darek/compare/v0.1.0...v0.2.0) (2026-12-25)
+
+
+### Features
+
+* Android app, versioned APK releases and Pages publishing (T-011) ([535c046](https://github.com/sablewind/darek/commit/535c046949c54255926eac245f8695a99c7f9d52))
+
+
+### Bug Fixes
+
+* hide the message button from owners (T-007) ([0219beb](https://github.com/sablewind/darek/commit/0219beb7d1eb242f35d3b0c00ba260eb6de1f0b7))
+* log reviews and disputes on the deal, and keep owners from sending offers (T-006, T-007) ([25f70ef](https://github.com/sablewind/darek/commit/25f70eff281dac6017ad991497ad5a69ac7924fe))
