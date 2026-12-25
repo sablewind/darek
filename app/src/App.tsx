@@ -1,6 +1,4 @@
 import { HashRouter, Route, Routes } from "react-router";
-import { Screen } from "./components/Screen";
-import { useI18n } from "./i18n";
 import { Account } from "./screens/Account";
 import { Assistant } from "./screens/Assistant";
 import { Compare } from "./screens/Compare";
@@ -9,20 +7,14 @@ import { Saved } from "./screens/Saved";
 import { Deals } from "./screens/Deals";
 import { Offer } from "./screens/Offer";
 import { Owner } from "./screens/Owner";
+import { DealPage } from "./screens/Deal";
+import { Messages } from "./screens/Messages";
+import { Review } from "./screens/Review";
 import { Home } from "./screens/Home";
 import { Missing } from "./screens/Missing";
 import { PropertyPage } from "./screens/Property";
 import { Search } from "./screens/Search";
 import { Verify } from "./screens/Verify";
-
-function Placeholder({ en, ar }: { en: string; ar: string }) {
-  const { t } = useI18n();
-  return (
-    <Screen title={t(en, ar)} tabs>
-      <p className="muted">{t("Coming next.", "قريباً.")}</p>
-    </Screen>
-  );
-}
 
 export function App() {
   return (
@@ -40,7 +32,9 @@ export function App() {
         <Route path="/verify" element={<Verify />} />
         <Route path="/assistant" element={<Assistant />} />
         <Route path="/offer/:id" element={<Offer />} />
-        <Route path="/messages/:id" element={<Placeholder en="Messages" ar="الرسائل" />} />
+        <Route path="/messages/:id" element={<Messages />} />
+        <Route path="/deal/:id" element={<DealPage />} />
+        <Route path="/review/:id" element={<Review />} />
         <Route path="*" element={<Missing />} />
       </Routes>
     </HashRouter>

@@ -31,3 +31,9 @@ export function endOfTerm(from: string, months: number) {
 export const overlaps = (a: Term, b: Term) => a.from <= b.to && b.from <= a.to;
 
 export const termMonths = (from: string, to: string) => Math.round(((fromIso(to).getTime() - fromIso(from).getTime()) / 86_400_000 + 1) / 30.44);
+
+/** The current local time as "YYYY-MM-DDTHH:mm". */
+export function now() {
+  const d = new Date();
+  return `${toIso(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}

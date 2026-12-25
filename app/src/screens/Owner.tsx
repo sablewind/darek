@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { Avatar } from "../components/Avatar";
 import { PropertyRow } from "../components/property";
 import { Screen } from "../components/Screen";
+import { acceptOffer } from "../deals";
 import { useI18n } from "../i18n";
 import { ownerById, personById, shortTitle, STATUS, termLabel } from "../labels";
 import { decideOffer } from "../offers";
@@ -13,6 +15,7 @@ function OfferCard({ offer, locked }: { offer: Offer; locked?: boolean }) {
   const { t, tx, lang } = useI18n();
   const state = store.use();
   const [refused, setRefused] = useState(false);
+  const deal = state.deals.find((d) => d.offerId === offer.id);
   const p = findProperty(state, offer.property);
   if (!p) return null;
   const who = personById(offer.by);
@@ -35,7 +38,7 @@ function OfferCard({ offer, locked }: { offer: Offer; locked?: boolean }) {
       </div>
       {offer.status === "waiting" ? (
         <div className="row mt-3">
-          <button className="btn flex-1" disabled={locked} onClick={() => setRefused(!decideOffer(offer.id, "accepted"))}>
+          <button className="btn flex-1" disabled={locked} onClick={() => setRefused(!acceptOffer(offer.id))}>
             {t("Accept offer", "قبول العرض")}
           </button>
           <button className="btn quiet flex-1" disabled={locked} onClick={() => decideOffer(offer.id, "rejected")}>
@@ -43,7 +46,14 @@ function OfferCard({ offer, locked }: { offer: Offer; locked?: boolean }) {
           </button>
         </div>
       ) : (
-        <div className={`status ${offer.status}`}>{tx(STATUS[offer.status])}</div>
+        <div className="row between">
+          <span className={`status ${offer.status}`}>{tx(STATUS[offer.status])}</span>
+          {deal && (
+            <Link className="link" to={`/deal/${deal.id}`}>
+              {t("Open the deal", "افتح الصفقة")}
+            </Link>
+          )}
+        </div>
       )}
       {refused && (
         <p className="error mt-2" role="alert">

@@ -152,4 +152,9 @@
   .status.accepted { color: var(--success) }
   .status.rejected { color: var(--danger) }
   button.why.choice { border: 0; font-weight: 600 }
+  .log { list-style: none; margin-top: 2px }
+  .round.star { font-size: 22px; color: var(--line) }
+  .round.star.on, .stars { color: var(--seal) }
+  a.link { display: inline-flex; align-items: center; color: var(--primary) }
+  .log-action { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--primary) }
 }

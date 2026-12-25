@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { answer, SUGGESTIONS } from "../assistant";
 import { Composer } from "../components/Composer";
 import { PropertyRow, Verification } from "../components/property";
@@ -13,6 +13,7 @@ export function Assistant() {
   const state = store.use();
   const last = useRef<HTMLDivElement>(null);
   const opened = useRef(state.chat.length);
+  const [draft, setDraft] = useState("");
   const ask = (q: string) => store.update((s) => void s.chat.push(q));
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export function Assistant() {
   }, [state.chat.length]);
 
   return (
-    <Screen title={t("Assistant", "المساعد")} back="/" cta={<Composer label={t("Ask", "اسأل")} placeholder={t("Ask about a home…", "اسأل عن بيت…")} onSend={ask} />}>
+    <Screen title={t("Assistant", "المساعد")} back="/" cta={<Composer label={t("Ask", "اسأل")} placeholder={t("Ask about a home…", "اسأل عن بيت…")} value={draft} onChange={setDraft} onSend={ask} />}>
       <div className="bubble">{t("Tell me what you're looking for.", "أخبرني عمّا تبحث.")}</div>
       {state.chat.map((question, i) => {
         const q = typeof question === "string" ? question : tx(question);

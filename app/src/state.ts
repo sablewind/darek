@@ -2,6 +2,7 @@ import { PEOPLE, PROPERTIES, type Person, type PersonId, type Property, type Sit
 import { SUGGESTIONS } from "./assistant";
 import type { HistoryEvent } from "./data/history";
 import type { Text } from "./i18n";
+import { seedDeals, seedDisputes, seedMessages } from "./deals";
 import { seedBooked, seedOffers } from "./offers";
 import { defaultFilters, type Filters } from "./search";
 import { createStore } from "./store";
@@ -9,6 +10,11 @@ import { createStore } from "./store";
 export type Group = { id: string; name: Text | string; ids: string[] };
 
 export type Offer = { id: string; property: string; by: PersonId; from: string; to: string; status: "waiting" | "accepted" | "rejected"; sent: string };
+
+export type Deal = { id: string; property: string; seeker: PersonId; offerId?: string; from: string; to: string; step: number; log: { at: string; text: Text }[] };
+export type Message = { from: "seeker" | "owner"; at: string; text: Text | string };
+export type Review = { deal: string; by: PersonId; stars: number; text: string; at: string };
+export type Dispute = { id: string; property: string; by: PersonId; at: string; status: "review" | "resolved"; text: Text | string };
 
 export type State = {
   person: PersonId;
@@ -24,6 +30,10 @@ export type State = {
   events: HistoryEvent[];
   offers: Offer[];
   booked: { property: string; from: string; to: string }[];
+  deals: Deal[];
+  messages: Record<string, Message[]>;
+  reviews: Review[];
+  disputes: Dispute[];
   verified: PersonId[];
   /** Changes the viewer made to a demo person's situation. */
   situations: Partial<Record<PersonId, Situation>>;
@@ -39,6 +49,10 @@ const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, vie
   events: [],
   offers: seedOffers(new Date()),
   booked: seedBooked(new Date()),
+  deals: seedDeals(new Date()),
+  messages: seedMessages(new Date()),
+  reviews: [],
+  disputes: seedDisputes(new Date()),
 });
 
 export const store = createStore<State>("darek-demo-v1", seed);
