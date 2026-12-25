@@ -108,4 +108,8 @@
   .seg button[aria-pressed=true] { background: var(--primary); color: var(--on-primary) }
   .list { list-style: none; display: flex; flex-direction: column; gap: 16px }
   .error { color: var(--danger); font-size: 14px }
+  .person { text-align: start; width: 100% }
+  .person.on { border: 2px solid var(--primary) }
+  summary { cursor: pointer; min-height: 32px; font-weight: 600 }
+  .link { border: 0; background: none; color: var(--primary); font-weight: 600; min-height: 44px }
 }

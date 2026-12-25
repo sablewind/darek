@@ -4,13 +4,16 @@ import { Screen } from "../components/Screen";
 import { Icon } from "../components/icons";
 import { details, img } from "../format";
 import { useI18n } from "../i18n";
-import { allProperties, currentPerson, store } from "../state";
+import { rank } from "../rank";
+import { describe } from "../situation";
+import { allProperties, currentPerson, situationOf, store } from "../state";
 
 export function Home() {
-  const { t, lang } = useI18n();
+  const { t, tx, lang } = useI18n();
   const state = store.use();
   const me = currentPerson(state);
-  const feed = allProperties(state).filter((p) => p.deal === "rent");
+  const feed = rank(allProperties(state), situationOf(state));
+  const about = state.situations[me.id] ? describe(situationOf(state)) : me.about;
   return (
     <Screen
       title={t("Darek", "دارَك")}
@@ -26,8 +29,16 @@ export function Home() {
         </>
       }
     >
-      {feed.map((p, i) => (
-        <ListingCard key={p.id} p={p} meta={details(p, lang)} height={i === 0 ? 230 : 200} />
+      <div className="why items-center justify-between">
+        <span>
+          {t(`For ${me.name.en}: ${about.en.toLowerCase()}`, `ل${me.name.ar}: ${about.ar}`)}
+        </span>
+        <Link to="/account" className="font-semibold" style={{ color: "var(--primary)" }}>
+          {t("Change", "تغيير")}
+        </Link>
+      </div>
+      {feed.map(({ property: p, why }, i) => (
+        <ListingCard key={p.id} p={p} meta={details(p, lang)} why={tx(why)} height={i === 0 ? 230 : 200} />
       ))}
     </Screen>
   );

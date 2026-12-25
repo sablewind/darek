@@ -6,6 +6,7 @@ import { Home } from "./screens/Home";
 import { Missing } from "./screens/Missing";
 import { PropertyPage } from "./screens/Property";
 import { Search } from "./screens/Search";
+import { Verify } from "./screens/Verify";
 
 function Placeholder({ en, ar }: { en: string; ar: string }) {
   const { t } = useI18n();
@@ -26,6 +27,9 @@ export function App() {
         <Route path="/saved" element={<Placeholder en="Saved" ar="المحفوظات" />} />
         <Route path="/deals" element={<Placeholder en="Deals" ar="الصفقات" />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/verify" element={<Verify />} />
+        <Route path="/offer/:id" element={<Placeholder en="Choose your term" ar="اختر المدة" />} />
+        <Route path="/messages/:id" element={<Placeholder en="Messages" ar="الرسائل" />} />
         <Route path="*" element={<Missing />} />
       </Routes>
     </HashRouter>

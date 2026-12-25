@@ -7,7 +7,7 @@ import { Screen } from "../components/Screen";
 import { OWNERS } from "../data/seed";
 import { details, img } from "../format";
 import { useI18n } from "../i18n";
-import { findProperty, store } from "../state";
+import { findProperty, gated, store } from "../state";
 import { Missing } from "./Missing";
 
 export function PropertyPage() {
@@ -25,7 +25,7 @@ export function PropertyPage() {
       title={t("Property", "العقار")}
       back="/"
       cta={
-        <Link className="btn full" to={p.deal === "rent" ? `/offer/${p.id}` : `/messages/${p.id}`}>
+        <Link className="btn full" to={gated(state, p.deal === "rent" ? `/offer/${p.id}` : `/messages/${p.id}`)}>
           {p.deal === "rent" ? t("Pick dates and send an offer", "اختر التواريخ وأرسل عرضاً") : t("Message the owner", "راسِل المالك")}
         </Link>
       }
@@ -65,7 +65,7 @@ export function PropertyPage() {
           <div className="font-semibold">{tx(owner.name)}</div>
           <div className="muted">{t(`${owner.rating} from ${owner.reviews} reviews`, `${owner.rating} من ${owner.reviews} تقييماً`)}</div>
         </div>
-        <Link className="btn quiet" to={`/messages/${p.id}`}>
+        <Link className="btn quiet" to={gated(state, `/messages/${p.id}`)}>
           {t("Message", "راسِل")}
         </Link>
       </div>
