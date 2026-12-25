@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from "react-router";
 import { Screen } from "./components/Screen";
 import { useI18n } from "./i18n";
 import { Account } from "./screens/Account";
+import { Assistant } from "./screens/Assistant";
 import { Home } from "./screens/Home";
 import { Missing } from "./screens/Missing";
 import { PropertyPage } from "./screens/Property";
@@ -28,6 +29,7 @@ export function App() {
         <Route path="/deals" element={<Placeholder en="Deals" ar="الصفقات" />} />
         <Route path="/account" element={<Account />} />
         <Route path="/verify" element={<Verify />} />
+        <Route path="/assistant" element={<Assistant />} />
         <Route path="/offer/:id" element={<Placeholder en="Choose your term" ar="اختر المدة" />} />
         <Route path="/messages/:id" element={<Placeholder en="Messages" ar="الرسائل" />} />
         <Route path="*" element={<Missing />} />

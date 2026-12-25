@@ -112,4 +112,8 @@
   .person.on { border: 2px solid var(--primary) }
   summary { cursor: pointer; min-height: 32px; font-weight: 600 }
   .link { border: 0; background: none; color: var(--primary); font-weight: 600; min-height: 44px }
+  .bubble { max-width: 85%; align-self: flex-start; background: var(--surface); color: var(--ink); padding: 12px 14px; border-radius: 18px; overflow-wrap: anywhere }
+  .bubble.me { align-self: flex-end; background: var(--primary); color: var(--on-primary) }
+  .turn { display: flex; flex-direction: column; gap: 16px }
+  .field.composer { flex: 1; min-width: 0; border-radius: 14px; background: var(--ground) }
 }

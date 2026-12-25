@@ -5,3 +5,6 @@ T-002 doing
 T-002 verify: cd app && npx playwright test -g "AC-02\." -> 4 passed; suite: vitest 8 passed, playwright 5 passed
 T-002 done 698ecca
 T-003 doing
+T-003 verify: cd app && npx playwright test -g "AC-03\." -> 2 passed; suite: vitest 10 passed, playwright 7 passed
+T-003 done a16bf5d
+T-004 doing
