@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Plot } from "../components/icons";
-import { APK_URL, CONTACT_EMAIL, DEMO_URL } from "../config";
+import { CONTACT_EMAIL, DEMO_URL } from "../config";
 import { img } from "../format";
 import { useI18n } from "../i18n";
 import { AUDIENCES, COMPARISON, CROPS, EARNINGS, FEATURES, MORE, PAINS, PARTNERS, PATH, TRY, type Pair } from "./content";
 import { Parcels } from "./parcels";
+import { useApkUrl } from "./useApkUrl";
 
 /** The running app in a phone or a cropped panel. */
 function AppFrame({ route, title, preview, eager }: { route: string; title: string; preview?: boolean; eager?: boolean }) {
@@ -24,6 +25,7 @@ const Device = (props: Parameters<typeof AppFrame>[0]) => (
 export function Showcase() {
   const { t, lang, setLang } = useI18n();
   const [audience, setAudience] = useState(AUDIENCES[0].id);
+  const apkUrl = useApkUrl();
   const p = (pair: Pair) => t(...pair);
   const demoLabel = t("Demo with sample data. Identity checks and payments are simulated.", "عرض تجريبي ببيانات نموذجية. التحقق من الهوية والدفع محاكاة.");
 
@@ -246,7 +248,7 @@ export function Showcase() {
             <h2>{t("Put it on your Android phone", "ثبّته على هاتفك الأندرويد")}</h2>
             <p>{t("Download the app file and open it. Android asks you to allow installing from this source.", "نزّل ملف التطبيق وافتحه. سيطلب أندرويد السماح بالتثبيت من هذا المصدر.")}</p>
             <div className="actions">
-              <a className="btn" href={APK_URL}>
+              <a className="btn" href={apkUrl}>
                 {t("Download the APK", "نزّل التطبيق")}
               </a>
             </div>

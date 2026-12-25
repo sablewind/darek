@@ -18,4 +18,16 @@ Sample data ships in the app; changes stay on the device. Identity checks and pa
 
 ## Publishing
 
-`npm run build` writes two pages: `dist/index.html` (the app) and `dist/showcase.html`. Publishing renames them to `demo.html` and `index.html`, so build with `VITE_DEMO_URL=demo.html`. The contact button on the showcase appears once `CONTACT_EMAIL` in `src/config.ts` is filled in.
+Pushing to `main` runs the tests and publishes GitHub Pages. `npm run build:pages` does the same build locally: the showcase becomes `index.html` and the app `demo.html`. The contact button on the showcase appears once `CONTACT_EMAIL` in `src/config.ts` is filled in.
+
+## Releases and the APK
+
+release-please keeps a version pull request open from the `feat:` and `fix:` commits on `main`. Merging it creates the release, builds the signed APK and attaches it as `darek-<version>.apk`. The version comes from `package.json`; Android's version number is derived from it.
+
+The repository needs:
+
+- secrets `KEYSTORE_BASE64` (a PKCS12 keystore, base64) and `KEYSTORE_PASSWORD`, key alias `darek`;
+- Pages set to publish from GitHub Actions;
+- "Allow GitHub Actions to create and approve pull requests" switched on.
+
+To build the Android app locally you need JDK 21 and the Android SDK: `npm run build && npx cap sync android`, then `./gradlew assembleDebug` in `android/`.

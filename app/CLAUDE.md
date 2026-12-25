@@ -6,3 +6,4 @@
 - Never show a platform fee or featured price as a number.
 - Unit tests sit next to the code (`src/**/*.test.ts`); browser tests in `e2e/`, with the acceptance criterion id in the title.
 - `src/theme.css` colours mirror `../docs/02-ux/tokens.json`.
+- Commit subjects are Conventional Commits (`feat:`, `fix:`); release-please builds the version and changelog from them.

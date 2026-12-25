@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Darek's plot mark: a surveyed parcel in the seal colour with a verification tick. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.2"
+        android:scaleY="1.2"
+        android:translateX="24"
+        android:translateY="24.6">
+        <path
+            android:pathData="M2,14L17,9M31,4L28,13M41,30l6,2M12,39L9,46M3,27l9,-2"
+            android:strokeColor="#8CA9AA"
+            android:strokeWidth="1" />
+        <path
+            android:fillColor="#F2B544"
+            android:pathData="M14,11L36,15L39,33L11,38z" />
+        <path
+            android:pathData="M18,24.5l5,5l10,-11"
+            android:strokeColor="#0A2529"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3.2" />
+    </group>
+</vector>

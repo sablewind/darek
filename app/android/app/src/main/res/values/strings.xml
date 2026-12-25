@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Darek</string>
+    <string name="title_activity_main">Darek</string>
+    <string name="package_name">com.sablewind.darek</string>
+    <string name="custom_url_scheme">com.sablewind.darek</string>
+</resources>
