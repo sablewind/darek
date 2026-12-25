@@ -11,6 +11,8 @@ import { Owner } from "./screens/Owner";
 import { DealPage } from "./screens/Deal";
 import { Messages } from "./screens/Messages";
 import { Review } from "./screens/Review";
+import { Mortgage } from "./screens/Mortgage";
+import { Services } from "./screens/Services";
 import { Home } from "./screens/Home";
 import { Missing } from "./screens/Missing";
 import { PropertyPage } from "./screens/Property";
@@ -33,6 +35,8 @@ export function App() {
         <Route path="/edit/:id" element={<AddProperty key="edit" />} />
         <Route path="/account" element={<Account />} />
         <Route path="/verify" element={<Verify />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/mortgage" element={<Mortgage />} />
         <Route path="/assistant" element={<Assistant />} />
         <Route path="/offer/:id" element={<Offer />} />
         <Route path="/messages/:id" element={<Messages />} />

@@ -33,6 +33,7 @@ export type State = {
   deals: Deal[];
   /** Properties the viewer published, and edits to any property. */
   listings: Property[];
+  bookings: { service: string; date: string; by: PersonId }[];
   changes: Record<string, Partial<Property>>;
   messages: Record<string, Message[]>;
   reviews: Review[];
@@ -54,6 +55,7 @@ const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, vie
   booked: seedBooked(new Date()),
   deals: seedDeals(new Date()),
   listings: [],
+  bookings: [],
   changes: {},
   messages: seedMessages(new Date()),
   reviews: [],
