@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/sablewind/darek/compare/v0.2.1...v0.2.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* design and accessibility fixes from acceptance (T-002, T-006, T-007, T-010) ([7b19a7d](https://github.com/sablewind/darek/commit/7b19a7dc2dddbf8eb8d4af8aa50e60c0763ed3e1))
+
 ## [0.2.1](https://github.com/sablewind/darek/compare/v0.2.0...v0.2.1) (2026-12-25)
 
 
