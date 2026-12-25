@@ -10,7 +10,7 @@ depends_on: docs/04-plan.md
 
 > **Approve this if:** the live page and app look right to you and the known gaps below are acceptable.
 
-**31 of 31 criteria PASS with evidence; 0 FAIL.** The Android app has not been tried on a phone, and the showcase page still has no way for investors to contact you.
+**34 of 34 criteria PASS with evidence; 0 FAIL.** The Android app has not been tried on a phone, and the showcase page still has no way for investors to contact you.
 
 ## Scale
 Demo. Not included: competitor research as a stage, a constitution, a separate technical design, security and performance targets, per-task independent review, exploratory testing, quality indices. Sample data only; identity checks and payments are simulated.
@@ -56,38 +56,44 @@ Demo. Not included: competitor research as a stage, a constitution, a separate t
 ## Non-functional requirements
 The brief sets none at Demo scale.
 
+## Version 2 changes
+Rent / Buy with 16 homes for sale; the feed is personalised only after verification; a folding benefits and features panel on the showcase page. The UI scan passed on the changed screens. The design critique was not repeated. Opening the demo with `?preview=1` shows the default demo person as verified, which the showcase picture uses.
+
 ## Test summary
-`npm test` -> 22 passed (8 files). `npx playwright test` -> 35 passed. No skips. Changed tests: two map assertions now look for a region instead of an image, matching the accessibility fix.
+`npm test` -> 22 passed (8 files). `npx playwright test` -> 41 passed. No skips. Changed tests: two map assertions now look for a region instead of an image, matching the accessibility fix.
 
 ## Results by acceptance criterion
-- AC-01.1 PASS. Evidence: `AC-01.1 the story runs from the problem to contact` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 35 passed. The test checks section order, not every section's content.
-- AC-01.2 PASS. Evidence: `AC-01.2 picking an audience shows its benefits and features` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-01.3 PASS. Evidence: `AC-01.3 the whole page follows the language and its direction` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-01.4 PASS. Evidence: `AC-01.4 the live demo runs the app without an account` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-01.5 PASS. Evidence: `AC-01.5 the demo label sits by the demo and the download` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-01.6 PASS. Evidence: `AC-01.6 release workflow attaches a versioned APK and the page links to it` in `app/e2e/release.spec.ts`; `AC-01.6 the signing key decodes despite stray bytes` in `app/e2e/release.spec.ts`; `npx playwright test` -> 35 passed. Also: release v0.2.2 on GitHub carries `darek-0.2.2.apk`; the workflow's signature check passed. Not installed on a phone.
-- AC-02.1 PASS. Evidence: `AC-02.1 Arabic for an Arabic phone, English otherwise, with a manual switch` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-02.2 PASS. Evidence: `AC-02.2 filters show only matches, with the same count in list and map` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-02.3 PASS. Evidence: `AC-02.3 property page shows photos, price, details, verification and satellite view` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-02.4 PASS. Evidence: `AC-02.4 a dark phone theme gives the dark app` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-03.1 PASS. Evidence: `AC-03.1 offer asks for verification first` in `app/e2e/recommend.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-03.2 PASS. Evidence: `AC-03.2 foreign student sees a university studio first with its reason` in `app/e2e/recommend.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-04.1 PASS. Evidence: `AC-04.1 studios under 300` in `app/e2e/assistant.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-04.2 PASS. Evidence: `AC-04.2 unknown question offers suggestions` in `app/e2e/assistant.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-05.1 PASS. Evidence: `AC-05.1 save into a suggested, new or existing group` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-05.2 PASS. Evidence: `AC-05.2 compare side by side without internet` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-05.3 PASS. Evidence: `AC-05.3 a fifth property is refused` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-05.4 PASS. Evidence: `AC-05.4 property history, newest first, without internet` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-06.1 PASS. Evidence: `AC-06.1 an owner is not offered to send an offer` in `app/e2e/deal.spec.ts`; `AC-06.1 six-month offer waits` in `app/e2e/offer.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-06.2 PASS. Evidence: `AC-06.2 accept shows on both sides and books the dates` in `app/e2e/offer.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-06.3 PASS. Evidence: `AC-06.3 one day overlap is refused` in `app/e2e/offer.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-07.1 PASS. Evidence: `AC-07.1 completing a step opens the next` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-07.2 PASS. Evidence: `AC-07.2 everything in an active deal is logged with its time` in `app/e2e/deal.spec.ts`; `AC-07.2 a review and a dispute on an active deal are logged` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-07.3 PASS. Evidence: `AC-07.3 a message shows in the conversation and gets a reply` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-07.4 PASS. Evidence: `AC-07.4 review and dispute show their status` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-07.5 PASS. Evidence: `AC-07.5 no platform fee amount is shown` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-08.1 PASS. Evidence: `AC-08.1 pinned land appears in search` in `app/e2e/owner.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-08.2 PASS. Evidence: `AC-08.2 missing pin is named` in `app/e2e/owner.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-08.3 PASS. Evidence: `AC-08.3 featured badge without a price` in `app/e2e/owner.spec.ts`; `npx playwright test` -> 35 passed.
-- AC-09.1 PASS. Evidence: `AC-09.1 valuation confirms its date` in `app/e2e/services.spec.ts`; `npx playwright test` -> 35 passed. The test books one of the five services (valuation).
-- AC-09.2 PASS. Evidence: `AC-09.2 instalment is 620.24` in `app/e2e/services.spec.ts`; `npx playwright test` -> 35 passed.
+- AC-01.1 PASS. Evidence: `AC-01.1 the story runs from the problem to contact` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 41 passed. The test checks section order, not every section's content.
+- AC-01.2 PASS. Evidence: `AC-01.2 picking an audience shows its benefits and features` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-01.3 PASS. Evidence: `AC-01.3 the whole page follows the language and its direction` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-01.4 PASS. Evidence: `AC-01.4 the live demo runs the app without an account` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-01.5 PASS. Evidence: `AC-01.5 the demo label sits by the demo and the download` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-01.6 PASS. Evidence: `AC-01.6 release workflow attaches a versioned APK and the page links to it` in `app/e2e/release.spec.ts`; `AC-01.6 the signing key decodes despite stray bytes` in `app/e2e/release.spec.ts`; `npx playwright test` -> 41 passed. Also: release v0.2.2 on GitHub carries `darek-0.2.2.apk`; the workflow's signature check passed. Not installed on a phone.
+- AC-01.7 PASS. Evidence: `AC-01.7 a foldable panel lists each audience's benefits and the features` in `app/e2e/showcase.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-02.1 PASS. Evidence: `AC-02.1 Arabic for an Arabic phone, English otherwise, with a manual switch` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-02.2 PASS. Evidence: `AC-02.2 filters show only matches, with the same count in list and map` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-02.3 PASS. Evidence: `AC-02.3 property page shows photos, price, details, verification and satellite view` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-02.4 PASS. Evidence: `AC-02.4 a dark phone theme gives the dark app` in `app/e2e/browse.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-02.5 PASS. Evidence: the three `AC-02.5` tests in `app/e2e/browse.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-03.1 PASS. Evidence: `AC-03.1 offer asks for verification first` in `app/e2e/recommend.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-03.2 PASS. Evidence: `AC-03.2 the feed suits the person and says why each home fits` in `app/e2e/recommend.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-03.3 PASS. Evidence: the two `AC-03.3` tests in `app/e2e/recommend.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-04.1 PASS. Evidence: `AC-04.1 studios under 300` in `app/e2e/assistant.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-04.2 PASS. Evidence: `AC-04.2 unknown question offers suggestions` in `app/e2e/assistant.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-05.1 PASS. Evidence: `AC-05.1 save into a suggested, new or existing group` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-05.2 PASS. Evidence: `AC-05.2 compare side by side without internet` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-05.3 PASS. Evidence: `AC-05.3 a fifth property is refused` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-05.4 PASS. Evidence: `AC-05.4 property history, newest first, without internet` in `app/e2e/decide.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-06.1 PASS. Evidence: `AC-06.1 an owner is not offered to send an offer` in `app/e2e/deal.spec.ts`; `AC-06.1 six-month offer waits` in `app/e2e/offer.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-06.2 PASS. Evidence: `AC-06.2 accept shows on both sides and books the dates` in `app/e2e/offer.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-06.3 PASS. Evidence: `AC-06.3 one day overlap is refused` in `app/e2e/offer.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-07.1 PASS. Evidence: `AC-07.1 completing a step opens the next` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-07.2 PASS. Evidence: `AC-07.2 everything in an active deal is logged with its time` in `app/e2e/deal.spec.ts`; `AC-07.2 a review and a dispute on an active deal are logged` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-07.3 PASS. Evidence: `AC-07.3 a message shows in the conversation and gets a reply` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-07.4 PASS. Evidence: `AC-07.4 review and dispute show their status` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-07.5 PASS. Evidence: `AC-07.5 no platform fee amount is shown` in `app/e2e/deal.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-08.1 PASS. Evidence: `AC-08.1 pinned land appears in search` in `app/e2e/owner.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-08.2 PASS. Evidence: `AC-08.2 missing pin is named` in `app/e2e/owner.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-08.3 PASS. Evidence: `AC-08.3 featured badge without a price` in `app/e2e/owner.spec.ts`; `npx playwright test` -> 41 passed.
+- AC-09.1 PASS. Evidence: `AC-09.1 valuation confirms its date` in `app/e2e/services.spec.ts`; `npx playwright test` -> 41 passed. The test books one of the five services (valuation).
+- AC-09.2 PASS. Evidence: `AC-09.2 instalment is 620.24` in `app/e2e/services.spec.ts`; `npx playwright test` -> 41 passed.

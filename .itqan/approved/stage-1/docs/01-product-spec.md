@@ -1,6 +1,6 @@
 ---
 id: product-spec
-version: 1
+version: 2
 status: approved
 approved_at: 2026-12-25
 depends_on: docs/input
@@ -37,7 +37,7 @@ Run: `npm install`, then `npm run dev`. Port 5173.
 See the UX Spec.
 
 ## Seed data
-24 properties in Amman (apartments, villas, studios, land; rent and sale; some unverified), 5 owners with ratings, 3 demo people (a local family employee, a foreign student, a tourist), 1 deal in progress, 2 finished deals, 1 open dispute, 3 rental offers (waiting, accepted, rejected), 2 favourite groups, history on at least 6 properties. Dates are relative to today.
+about 32 properties in Amman (apartments, villas, studios, land; at least 12 for sale; some unverified), a simulated identity record for each demo person, 5 owners with ratings, 3 demo people (a local family employee, a foreign student, a tourist), 1 deal in progress, 2 finished deals, 1 open dispute, 3 rental offers (waiting, accepted, rejected), 2 favourite groups, history on at least 6 properties. Dates are relative to today.
 
 ## Features
 
@@ -71,6 +71,10 @@ Example: the page -> the statement is visible near the demo and the download.
 WHEN a release is published, THE SYSTEM SHALL offer its signed APK from the page under a new version number.
 Example: release 0.2.0 -> the download button gives darek-0.2.0.apk.
 
+##### AC-01.7 Side panel
+WHEN a visitor opens the side panel on the showcase page, THE SYSTEM SHALL list the benefits of each audience and the features in short lines, in the page's language, with a control that folds it away.
+Example: tap "Benefits and features" -> Locals, Foreigners and tourists and the feature list appear; tap close -> the panel folds.
+
 ### FEAT-02 Find a property
 
 #### US-02 Browse and search
@@ -93,8 +97,12 @@ Example: an unverified property -> it is labelled "not verified".
 WHILE the phone uses a dark theme, THE SYSTEM SHALL show the app in its dark theme.
 Example: dark mode on -> dark background.
 
+##### AC-02.5 Buy as well as rent
+WHEN a viewer chooses Buy on the home feed or in search, THE SYSTEM SHALL show the properties for sale with their prices.
+Example: tap "Buy" -> apartments, villas and land for sale appear, including two-bedroom apartments.
+
 #### US-03 Recommendations for my situation
-Priority: P1. Source: "Directed recommendations: ranked by the user's situation, with the reasons shown."
+Priority: P1. Source: "Directed recommendations: ranked by the user's situation." Changed by the owner: reasons are shown, but not the viewer's details or how they were read.
 Independent test: switch between the demo people and compare the home feed.
 
 ##### AC-03.1 Verified account
@@ -102,8 +110,12 @@ WHEN a viewer completes the simulated Sanad or passport check, THE SYSTEM SHALL 
 Example: visitor taps "Send offer" -> verification first, then the offer form.
 
 ##### AC-03.2 Ranked feed
-WHEN the viewer's situation changes (local or foreign, student or employee or both, tourist, single or married), THE SYSTEM SHALL re-rank the feed and show why each property is recommended.
+WHEN the viewer's situation differs (local or foreign, student or employee or both, tourist, single or married), THE SYSTEM SHALL order the feed to suit it and show under each property why it fits, without stating what is known about the viewer.
 Example: foreign student -> a furnished studio near a university ranks first with "near your university".
+
+##### AC-03.3 Details from verification
+WHEN a viewer completes verification, THE SYSTEM SHALL set their situation from the simulated Sanad or passport record without asking questions or showing what it read; before verification the feed is not personalised.
+Example: Daniel verifies with a passport -> the home list now starts with a studio near a university, with its reason, and no line says what was read.
 
 #### US-04 Ask the assistant
 Priority: P1. Source: "AI chat: find properties by asking."

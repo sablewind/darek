@@ -183,3 +183,10 @@ Contrast: #06181B on #63CDD1 = 9.69
 
 ## Non-UI acceptance criteria
 none
+
+## Change in version 2
+Approved brief changes (AC-01.7, AC-02.5, AC-03.3). The built screens replace the mockups for these points.
+- SCR-01: a pill tab at the page's end corner opens a folding side panel with each audience's benefits and the feature list.
+- SCR-02: a Rent / Buy switch replaces the "For <person>" banner. Reasons under each home appear only after verification.
+- SCR-03: a Rent / Buy switch replaces the Rent chip; the map zooms to show every result.
+- SCR-18: "Change your situation" is removed.

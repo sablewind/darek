@@ -117,3 +117,12 @@ depends_on: docs/01-product-spec.md
 - **Contract:** SCR-01; secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, key alias `darek`
 - **Test first:** "AC-01.6 release workflow attaches a versioned APK and the page links to it"
 - **Verify:** `cd app && npx playwright test -g "AC-01\.6"` -> 1 passed, and after pushing, `gh run list --repo sablewind/darek` -> the ci and release runs succeed
+
+### T-012 Buy listings, recommendations from verification, side panel
+- **Goal:** Rent / Buy on home and search with 16 homes for sale; the feed personalised only after verification; a folding benefits and features panel on the showcase page.
+- **Covers:** AC-01.7, AC-02.5, AC-03.3
+- **Depends:** T-011
+- **Files:** app/src/data/seed.ts, app/src/rank.ts, app/src/screens/Home.tsx, app/src/screens/Search.tsx, app/src/screens/Account.tsx, app/src/components/MapView.tsx, app/src/showcase/SidePanel.tsx, app/e2e/
+- **Contract:** SCR-01, SCR-02, SCR-03, SCR-18
+- **Test first:** "AC-01.7", "AC-02.5", "AC-03.3"
+- **Verify:** `cd app && npx playwright test -g "AC-01\.7|AC-02\.5|AC-03\.3"` -> 4 passed

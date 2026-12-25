@@ -10,12 +10,15 @@
 | AC-01.4 | US-01 | SCR-01 | — | T-010 | app/e2e/showcase.spec.ts |
 | AC-01.5 | US-01 | SCR-01 | — | T-010 | app/e2e/showcase.spec.ts |
 | AC-01.6 | US-01 | SCR-01 | — | T-011 | app/e2e/release.spec.ts |
+| AC-01.7 | US-01 | — | — | T-012 | app/e2e/showcase.spec.ts |
 | AC-02.1 | US-02 | SCR-02, SCR-18 | — | T-002 | app/e2e/browse.spec.ts |
 | AC-02.2 | US-02 | SCR-03 | — | T-002 | app/e2e/browse.spec.ts |
 | AC-02.3 | US-02 | SCR-04 | — | T-002 | app/e2e/browse.spec.ts |
 | AC-02.4 | US-02 | SCR-02 | — | T-002 | app/e2e/browse.spec.ts |
+| AC-02.5 | US-02 | — | — | T-012 | app/e2e/browse.spec.ts |
 | AC-03.1 | US-03 | SCR-05 | — | T-003 | app/e2e/recommend.spec.ts |
 | AC-03.2 | US-03 | SCR-02, SCR-18 | — | T-003 | app/e2e/recommend.spec.ts |
+| AC-03.3 | US-03 | — | — | T-012 | app/e2e/recommend.spec.ts |
 | AC-04.1 | US-04 | SCR-06 | — | T-004 | app/e2e/assistant.spec.ts |
 | AC-04.2 | US-04 | SCR-06 | — | T-004 | app/e2e/assistant.spec.ts |
 | AC-05.1 | US-05 | SCR-07 | — | T-005 | app/e2e/decide.spec.ts |
@@ -36,4 +39,4 @@
 | AC-09.1 | US-09 | SCR-16 | — | T-009 | app/e2e/services.spec.ts |
 | AC-09.2 | US-09 | SCR-17 | — | T-009 | app/e2e/services.spec.ts |
 
-Errors: 0 · Warnings: 0 · Generated: 2026-12-25T19:31:09.467Z
+Errors: 0 · Warnings: 0 · Generated: 2026-12-25T19:57:24.673Z

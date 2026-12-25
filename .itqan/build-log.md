@@ -34,3 +34,7 @@ T-011 verify: cd app && npx playwright test -g "AC-01\.6" -> 1 passed; suite: vi
 T-011 done 535c046
 BUILD verify: npx playwright test -> 34 passed; npx vitest run -> 22 passed (after review fixes)
 BUILD reviewed COMPLIANT
+T-012 doing
+T-012 verify: cd app && npx playwright test -g "AC-01\.7|AC-02\.5|AC-03\.3" -> 4 passed; suite: vitest 22 passed, playwright 39 passed
+T-012 done 4c8ed51
+BUILD reviewed COMPLIANT
