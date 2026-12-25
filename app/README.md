@@ -15,3 +15,7 @@ Sample data ships in the app; changes stay on the device. Identity checks and pa
     npm run build
 
 `?lang=ar|en` and `?theme=light|dark` override the phone's settings.
+
+## Publishing
+
+`npm run build` writes two pages: `dist/index.html` (the app) and `dist/showcase.html`. Publishing renames them to `demo.html` and `index.html`, so build with `VITE_DEMO_URL=demo.html`. The contact button on the showcase appears once `CONTACT_EMAIL` in `src/config.ts` is filled in.

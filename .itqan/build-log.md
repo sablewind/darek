@@ -23,3 +23,6 @@ T-008 doing
 T-008 verify: cd app && npx playwright test -g "AC-08\." -> 3 passed; suite: vitest 19 passed, playwright 24 passed
 T-008 done e9800a9
 T-009 doing
+T-009 verify: cd app && npx playwright test -g "AC-09\." -> 2 passed; suite: vitest 22 passed, playwright 26 passed
+T-009 done 1a2ce65
+T-010 doing

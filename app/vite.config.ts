@@ -6,5 +6,6 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   server: { port: 5173, strictPort: true },
+  build: { rolldownOptions: { input: { app: "index.html", showcase: "showcase.html" } } },
   test: { include: ["src/**/*.test.ts"] },
 });
