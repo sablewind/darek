@@ -32,3 +32,5 @@ T-010 follow-up d8cc9ab: screenshot comparison fixes; vitest 22 passed, playwrig
 T-011 doing
 T-011 verify: cd app && npx playwright test -g "AC-01\.6" -> 1 passed; suite: vitest 22 passed, playwright 32 passed; renamed Pages layout checked on a local static server. CI runs (APK build, gh run list) pending push
 T-011 done 535c046
+BUILD verify: npx playwright test -> 34 passed; npx vitest run -> 22 passed (after review fixes)
+BUILD reviewed COMPLIANT

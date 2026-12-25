@@ -4,36 +4,36 @@
 
 | AC | Story | Screens | API operations | Tasks | Tests |
 |----|-------|---------|----------------|-------|-------|
-| AC-01.1 | US-01 | SCR-01 | — | T-010 | — |
-| AC-01.2 | US-01 | SCR-01 | — | T-010 | — |
-| AC-01.3 | US-01 | SCR-01 | — | T-010 | — |
-| AC-01.4 | US-01 | SCR-01 | — | T-010 | — |
-| AC-01.5 | US-01 | SCR-01 | — | T-010 | — |
-| AC-01.6 | US-01 | SCR-01 | — | T-011 | — |
-| AC-02.1 | US-02 | SCR-02, SCR-18 | — | T-002 | — |
-| AC-02.2 | US-02 | SCR-03 | — | T-002 | — |
-| AC-02.3 | US-02 | SCR-04 | — | T-002 | — |
-| AC-02.4 | US-02 | SCR-02 | — | T-002 | — |
-| AC-03.1 | US-03 | SCR-05 | — | T-003 | — |
-| AC-03.2 | US-03 | SCR-02, SCR-18 | — | T-003 | — |
-| AC-04.1 | US-04 | SCR-06 | — | T-004 | — |
-| AC-04.2 | US-04 | SCR-06 | — | T-004 | — |
-| AC-05.1 | US-05 | SCR-07 | — | T-005 | — |
-| AC-05.2 | US-05 | SCR-08 | — | T-005 | — |
-| AC-05.3 | US-05 | SCR-08 | — | T-005 | — |
-| AC-05.4 | US-05 | SCR-09 | — | T-005 | — |
-| AC-06.1 | US-06 | SCR-04, SCR-10 | — | T-006 | — |
-| AC-06.2 | US-06 | SCR-11 | — | T-006 | — |
-| AC-06.3 | US-06 | SCR-10 | — | T-006 | — |
-| AC-07.1 | US-07 | SCR-12 | — | T-007 | — |
-| AC-07.2 | US-07 | SCR-12 | — | T-007 | — |
-| AC-07.3 | US-07 | SCR-13 | — | T-007 | — |
-| AC-07.4 | US-07 | SCR-14 | — | T-007 | — |
-| AC-07.5 | US-07 | SCR-12 | — | T-007 | — |
-| AC-08.1 | US-08 | SCR-15 | — | T-008 | — |
-| AC-08.2 | US-08 | SCR-15 | — | T-008 | — |
-| AC-08.3 | US-08 | SCR-11 | — | T-008 | — |
-| AC-09.1 | US-09 | SCR-16 | — | T-009 | — |
-| AC-09.2 | US-09 | SCR-17 | — | T-009 | — |
+| AC-01.1 | US-01 | SCR-01 | — | T-010 | app/e2e/showcase.spec.ts |
+| AC-01.2 | US-01 | SCR-01 | — | T-010 | app/e2e/showcase.spec.ts |
+| AC-01.3 | US-01 | SCR-01 | — | T-010 | app/e2e/showcase.spec.ts |
+| AC-01.4 | US-01 | SCR-01 | — | T-010 | app/e2e/showcase.spec.ts |
+| AC-01.5 | US-01 | SCR-01 | — | T-010 | app/e2e/showcase.spec.ts |
+| AC-01.6 | US-01 | SCR-01 | — | T-011 | app/e2e/release.spec.ts |
+| AC-02.1 | US-02 | SCR-02, SCR-18 | — | T-002 | app/e2e/browse.spec.ts |
+| AC-02.2 | US-02 | SCR-03 | — | T-002 | app/e2e/browse.spec.ts |
+| AC-02.3 | US-02 | SCR-04 | — | T-002 | app/e2e/browse.spec.ts |
+| AC-02.4 | US-02 | SCR-02 | — | T-002 | app/e2e/browse.spec.ts |
+| AC-03.1 | US-03 | SCR-05 | — | T-003 | app/e2e/recommend.spec.ts |
+| AC-03.2 | US-03 | SCR-02, SCR-18 | — | T-003 | app/e2e/recommend.spec.ts |
+| AC-04.1 | US-04 | SCR-06 | — | T-004 | app/e2e/assistant.spec.ts |
+| AC-04.2 | US-04 | SCR-06 | — | T-004 | app/e2e/assistant.spec.ts |
+| AC-05.1 | US-05 | SCR-07 | — | T-005 | app/e2e/decide.spec.ts |
+| AC-05.2 | US-05 | SCR-08 | — | T-005 | app/e2e/decide.spec.ts |
+| AC-05.3 | US-05 | SCR-08 | — | T-005 | app/e2e/decide.spec.ts |
+| AC-05.4 | US-05 | SCR-09 | — | T-005 | app/e2e/decide.spec.ts |
+| AC-06.1 | US-06 | SCR-04, SCR-10 | — | T-006 | app/e2e/deal.spec.ts, app/e2e/offer.spec.ts |
+| AC-06.2 | US-06 | SCR-11 | — | T-006 | app/e2e/offer.spec.ts |
+| AC-06.3 | US-06 | SCR-10 | — | T-006 | app/e2e/offer.spec.ts |
+| AC-07.1 | US-07 | SCR-12 | — | T-007 | app/e2e/deal.spec.ts |
+| AC-07.2 | US-07 | SCR-12 | — | T-007 | app/e2e/deal.spec.ts |
+| AC-07.3 | US-07 | SCR-13 | — | T-007 | app/e2e/deal.spec.ts |
+| AC-07.4 | US-07 | SCR-14 | — | T-007 | app/e2e/deal.spec.ts |
+| AC-07.5 | US-07 | SCR-12 | — | T-007 | app/e2e/deal.spec.ts |
+| AC-08.1 | US-08 | SCR-15 | — | T-008 | app/e2e/owner.spec.ts |
+| AC-08.2 | US-08 | SCR-15 | — | T-008 | app/e2e/owner.spec.ts |
+| AC-08.3 | US-08 | SCR-11 | — | T-008 | app/e2e/owner.spec.ts |
+| AC-09.1 | US-09 | SCR-16 | — | T-009 | app/e2e/services.spec.ts |
+| AC-09.2 | US-09 | SCR-17 | — | T-009 | app/e2e/services.spec.ts |
 
-Errors: 0 · Warnings: 0 · Generated: 2026-12-25T16:26:57.958Z
+Errors: 0 · Warnings: 0 · Generated: 2026-12-25T18:22:21.286Z
