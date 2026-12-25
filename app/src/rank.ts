@@ -14,6 +14,8 @@ export function budgetFor(s: Situation) {
 type Rule = { when: boolean; points: number; why?: Text };
 
 function rulesFor(p: Property, s: Situation): Rule[] {
+  // The budget is a monthly rent, so it says nothing about a sale price.
+  const rent = p.deal === "rent";
   const has = (tag: Property["tags"][number]) => p.tags.includes(tag);
   const single = !s.married && !s.tourist && !s.student;
   // Listed in the order their reasons read best.
@@ -30,15 +32,21 @@ function rulesFor(p: Property, s: Situation): Rule[] {
     { when: s.student && p.type === "studio", points: 10 },
     { when: !s.student && p.type === "studio", points: -10 },
     { when: single && s.employee && (p.beds === 1 || p.beds === 2), points: 10 },
-    { when: p.price <= budgetFor(s), points: 25, why: { en: "within your budget", ar: "ضمن ميزانيتك" } },
-    { when: p.price > budgetFor(s), points: -30, why: { en: "above your usual budget", ar: "أعلى من ميزانيتك المعتادة" } },
+    { when: rent && p.price <= budgetFor(s), points: 25, why: { en: "within your budget", ar: "ضمن ميزانيتك" } },
+    { when: rent && p.price > budgetFor(s), points: -30, why: { en: "above your usual budget", ar: "أعلى من ميزانيتك المعتادة" } },
     { when: p.verified, points: 15 },
   ];
 }
 
-export function rank(list: Property[], s: Situation): Ranked[] {
+/** The order for someone nothing is known about: featured homes first, then verified ones. */
+export function general(list: Property[], deal: Property["deal"]): Property[] {
+  const weight = (p: Property) => (p.featured ? 2 : 0) + (p.verified ? 1 : 0);
+  return list.filter((p) => p.deal === deal).sort((a, b) => weight(b) - weight(a));
+}
+
+export function rank(list: Property[], s: Situation, deal: Property["deal"] = "rent"): Ranked[] {
   return list
-    .filter((p) => p.deal === "rent")
+    .filter((p) => p.deal === deal)
     .map((property) => {
       const hits = rulesFor(property, s).filter((r) => r.when);
       const reasons = hits.flatMap((r) => (r.why ? [r.why] : [])).slice(0, 2);

@@ -7,17 +7,21 @@ import { Screen } from "../components/Screen";
 import { Icon } from "../components/icons";
 import { details, img } from "../format";
 import { useI18n } from "../i18n";
-import { rank } from "../rank";
-import { describe } from "../situation";
-import { allProperties, currentPerson, situationOf, store } from "../state";
+import { general, rank } from "../rank";
+import { allProperties, currentPerson, isVerified, situationOf, store } from "../state";
 
 export function Home() {
   const { t, tx, lang } = useI18n();
   const state = store.use();
   const me = currentPerson(state);
   const [saving, setSaving] = useState<string | null>(null);
-  const feed = rank(allProperties(state), situationOf(state));
-  const about = state.situations[me.id] ? describe(situationOf(state)) : me.about;
+  const deal = state.homeDeal ?? "rent";
+  // Verification is where the app learns about a person; the showcase preview shows a verified one.
+  const known = isVerified(state) || new URLSearchParams(location.search).has("preview");
+  const feed = known
+    ? rank(allProperties(state), situationOf(state), deal)
+    : general(allProperties(state), deal).map((property) => ({ property, why: null }));
+  const choose = (next: "rent" | "sale") => store.update((s) => void (s.homeDeal = next));
   return (
     <Screen
       title={t("Darek", "دارَك")}
@@ -34,16 +38,16 @@ export function Home() {
         </>
       }
     >
-      <div className="why items-center justify-between">
-        <span>
-          {t(`For ${me.name.en}: ${about.en.toLowerCase()}`, `ل${me.name.ar}: ${about.ar}`)}
-        </span>
-        <Link to="/account" className="font-semibold" style={{ color: "var(--primary)" }}>
-          {t("Change", "تغيير")}
-        </Link>
+      <div className="seg">
+        <button aria-pressed={deal === "rent"} onClick={() => choose("rent")}>
+          {t("Rent", "إيجار")}
+        </button>
+        <button aria-pressed={deal === "sale"} onClick={() => choose("sale")}>
+          {t("Buy", "شراء")}
+        </button>
       </div>
       {feed.map(({ property: p, why }, i) => (
-        <ListingCard key={p.id} p={p} meta={details(p, lang)} why={tx(why)} height={i === 0 ? 230 : 200} saved={isSaved(state, p.id)} onSave={() => setSaving(p.id)} />
+        <ListingCard key={p.id} p={p} meta={details(p, lang)} why={why?.en ? tx(why) : undefined} height={i === 0 ? 230 : 200} saved={isSaved(state, p.id)} onSave={() => setSaving(p.id)} />
       ))}
     </Screen>
   );

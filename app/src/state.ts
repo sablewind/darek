@@ -1,4 +1,4 @@
-import { PEOPLE, PROPERTIES, type Person, type PersonId, type Property, type Situation } from "./data/seed";
+import { PEOPLE, PROPERTIES, type Person, type PersonId, type Property } from "./data/seed";
 import { SUGGESTIONS } from "./assistant";
 import type { HistoryEvent } from "./data/history";
 import type { Text } from "./i18n";
@@ -20,6 +20,8 @@ export type State = {
   person: PersonId;
   filters: Filters;
   view: "list" | "map";
+  /** What the home feed shows; unset means rentals. */
+  homeDeal?: "rent" | "sale";
   /** Questions asked; answers are worked out again when shown. */
   chat: (string | Text)[];
   groups: Group[];
@@ -39,11 +41,9 @@ export type State = {
   reviews: Review[];
   disputes: Dispute[];
   verified: PersonId[];
-  /** Changes the viewer made to a demo person's situation. */
-  situations: Partial<Record<PersonId, Situation>>;
 };
 
-const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, view: "map", verified: ["ahmad"], situations: {}, chat: [SUGGESTIONS[0]],
+const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, view: "map", verified: ["ahmad"], chat: [SUGGESTIONS[0]],
   groups: [
     { id: "near-work", name: { en: "Near work", ar: "قرب العمل" }, ids: ["p1", "p3", "p4"] },
     { id: "parents", name: { en: "For my parents", ar: "لأهلي" }, ids: ["p9", "p10", "p11", "p12"] },
@@ -67,7 +67,7 @@ export const store = createStore<State>("darek-demo-v1", seed);
 export const allProperties = (s: State): Property[] => [...s.listings, ...PROPERTIES].map((p) => ({ ...p, ...s.changes[p.id] }));
 export const findProperty = (s: State, id: string | undefined) => allProperties(s).find((p) => p.id === id);
 export const currentPerson = (s: State) => PEOPLE.find((p) => p.id === s.person) ?? PEOPLE[0];
-export const situationOf = (s: State, p: Person = currentPerson(s)) => s.situations[p.id] ?? p.situation;
+export const situationOf = (s: State, p: Person = currentPerson(s)) => p.situation;
 export const isVerified = (s: State) => s.verified.includes(s.person);
 
 /** The address for an action that only verified people may take. */

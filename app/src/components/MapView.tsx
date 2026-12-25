@@ -18,9 +18,11 @@ type Props = {
   onPin?: (id: string) => void;
   /** Makes the map a picker: called with the tapped spot. */
   onPick?: (lat: number, lng: number) => void;
+  /** Zooms out to show every pin, again whenever the set of pins changes. */
+  fit?: boolean;
 };
 
-export function MapView({ label, kind, center, zoom, height, pins, onPin, onPick }: Props) {
+export function MapView({ label, kind, center, zoom, height, pins, onPin, onPick, fit }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef<L.LayerGroup | null>(null);
@@ -61,6 +63,11 @@ export function MapView({ label, kind, center, zoom, height, pins, onPin, onPick
         .addTo(layer);
     }
   }, [pins, kind]);
+
+  const spots = pins.map((p) => p.id).join();
+  useEffect(() => {
+    if (fit && pins.length > 1) map.current?.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])), { padding: [30, 30], animate: false });
+  }, [spots, kind]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return <div ref={box} className="livemap" style={{ height }} role={onPick ? "application" : "region"} aria-label={label} />;
 }

@@ -61,3 +61,34 @@ test("AC-02.4 a dark phone theme gives the dark app", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(10, 26, 29)");
 });
+
+test("AC-02.5 Buy shows the properties for sale, on the home feed and in search", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Buy", exact: true }).click();
+  const cards = page.getByRole("article");
+  expect(await cards.count()).toBeGreaterThanOrEqual(12);
+  await expect(page.getByText("JOD a month")).toHaveCount(0);
+
+  await page.goto("/#/search");
+  await page.getByRole("button", { name: "Buy", exact: true }).click();
+  await page.getByRole("button", { name: "List" }).click();
+  const results = page.getByRole("list", { name: "Results" });
+  expect(await results.getByRole("listitem").count()).toBeGreaterThanOrEqual(12);
+  await expect(results).toContainText("Land in Dabouq");
+  await expect(results).toContainText("2 bed");
+  await expect(results.getByText("JOD a month")).toHaveCount(0);
+});
+
+test("AC-02.5 the map of homes for sale shows every pin", async ({ page }) => {
+  await page.goto("/#/search");
+  await page.getByRole("button", { name: "Buy", exact: true }).click();
+  const map = (await page.locator(".livemap").boundingBox())!;
+  const pins = page.locator(".leaflet-marker-icon");
+  await expect(pins).toHaveCount(16);
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all((await pins.all()).map((pin) => pin.boundingBox()));
+      return boxes.filter((b) => b && b.x + b.width / 2 >= map.x && b.x + b.width / 2 <= map.x + map.width && b.y + b.height / 2 >= map.y && b.y + b.height / 2 <= map.y + map.height).length;
+    })
+    .toBe(16);
+});

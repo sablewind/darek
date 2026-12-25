@@ -49,6 +49,21 @@ export const FEATURES: { route: string; title: Pair; body: Pair }[] = [
   { route: "deals", title: ["Close the deal with protection", "أتمم صفقتك بحماية"], body: ["Agreement, documents, escrow payment and handover in order, with everything logged for later review.", "الاتفاق ثم المستندات ثم الدفع بالضمان ثم التسليم، وكل شيء مسجل للرجوع إليه."] },
 ];
 
+/** The feature list in short lines, for the side panel. */
+export const FEATURE_LIST: Pair[] = [
+  ["Rent or buy homes, villas and land", "استئجار أو شراء البيوت والفلل والأراضي"],
+  ["Offer your lease dates on a calendar", "قدّم عرضك بمواعيد الإيجار على التقويم"],
+  ["Compare up to four properties, also offline", "قارن حتى أربعة عقارات، حتى دون إنترنت"],
+  ["History of each property: sales, rentals, services, disputes", "سجل كل عقار: البيع والإيجار والخدمات والنزاعات"],
+  ["A protected deal with every step logged", "صفقة محمية وكل خطوة فيها مسجّلة"],
+  ["Recommendations that fit your life", "ترشيحات تناسب حياتك"],
+  ["Ask the assistant in your own words", "اسأل المساعد بكلماتك"],
+  ["Map, list and satellite views", "عرض خريطة وقائمة وصور القمر الصناعي"],
+  ["Saved groups, made by you or suggested", "مجموعات محفوظات من صنعك أو مقترحة"],
+  ["Valuation, inspection, photography, legal, moving and mortgage", "التقييم والفحص والتصوير والقانون والنقل وحاسبة القرض"],
+  ["Arabic and English", "العربية والإنجليزية"],
+];
+
 export const CROPS: { route: string; title: Pair; body: Pair }[] = [
   { route: "history/p1", title: ["Property history", "سجل العقار"], body: ["Past sales, rentals, services and disputes, available offline.", "البيع والإيجار والخدمات والنزاعات السابقة، متاحة دون إنترنت."] },
   { route: "search", title: ["Map and list", "خريطة وقائمة"], body: ["See where it is and what surrounds it, with satellite views.", "اعرف موقعه وما حوله، مع صور جوية."] },

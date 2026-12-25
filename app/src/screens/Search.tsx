@@ -46,8 +46,16 @@ export function Search() {
           placeholder={t("Abdoun, Sweifieh, Jabal Amman…", "عبدون، الصويفية، جبل عمّان…")}
         />
       </label>
+      <div className="seg">
+        <button aria-pressed={filters.deal === "rent"} onClick={() => set({ deal: "rent", maxPrice: null })}>
+          {t("Rent", "إيجار")}
+        </button>
+        {/* Sale listings vary in size, so the rental bedroom filter is cleared. */}
+        <button aria-pressed={filters.deal === "sale"} onClick={() => set({ deal: "sale", beds: 0, type: "any", maxPrice: null })}>
+          {t("Buy", "شراء")}
+        </button>
+      </div>
       <div className="chips">
-        {chip(filters.deal === "rent", t("Rent", "للإيجار"), () => set({ deal: filters.deal === "rent" ? "any" : "rent" }))}
         {chip(filters.beds === 2, t("2 bedrooms", "غرفتان"), () => set({ beds: filters.beds === 2 ? 0 : 2 }))}
         {chip(filters.maxPrice !== null, filters.maxPrice === null ? t("Price", "السعر") : t(`Up to ${num(filters.maxPrice)}`, `حتى ${num(filters.maxPrice)}`), () => setPanel(!panel))}
         <button className="chip" aria-expanded={panel} onClick={() => setPanel(!panel)}>
@@ -119,6 +127,7 @@ export function Search() {
       {view === "map" ? (
         <>
           <MapView
+            fit
             label={t("Map of the results in Amman", "خريطة النتائج في عمّان")}
             kind="street"
             center={selected ? HOODS[selected.hood].at : HOODS.abdoun.at}

@@ -3,9 +3,10 @@ import { PROPERTIES } from "./data/seed";
 import { defaultFilters, filterProperties } from "./search";
 
 describe("seed data", () => {
-  it("has 24 properties with unique ids, some unverified", () => {
-    expect(PROPERTIES).toHaveLength(24);
-    expect(new Set(PROPERTIES.map((p) => p.id)).size).toBe(24);
+  it("has 32 properties with unique ids, some unverified, 16 of them for sale", () => {
+    expect(PROPERTIES).toHaveLength(32);
+    expect(PROPERTIES.filter((p) => p.deal === "sale")).toHaveLength(16);
+    expect(new Set(PROPERTIES.map((p) => p.id)).size).toBe(32);
     expect(PROPERTIES.some((p) => !p.verified)).toBe(true);
   });
 });

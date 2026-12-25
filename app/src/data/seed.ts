@@ -132,5 +132,13 @@ export const PROPERTIES: Property[] = (
     ["p15", "apartment", "rent", 350, 1, 1, 65, 1, 1, "weibdeh", [0.002, -0.002], "yousef", "41", "brick bed", "Old-town flat in Weibdeh", "شقة تراثية في اللويبدة", { tags: ["downtown", "quiet"] }],
     ["p16", "villa", "sale", 320000, 4, 3, 360, 0, 0, "sweifieh", [-0.003, -0.004], "faris", "288", "villa stone", "Villa in Sweifieh", "فيلا في الصويفية"],
     ["p17", "apartment", "sale", 135000, 3, 2, 150, 4, 0, "shmeisani", [0.003, 0.003], "huda", "190", "city living", "City-view flat in Shmeisani", "شقة بإطلالة في الشميساني", { unverified: true }],
+    ["b1", "apartment", "sale", 98000, 2, 2, 110, 2, 0, "abdoun", [0.004, 0.006], "rania", "412", "living kitchen", "Two-bedroom for sale in Abdoun", "شقة بغرفتين للبيع في عبدون", { workMin: 12 }],
+    ["b2", "apartment", "sale", 72000, 2, 1, 95, 1, 0, "jabalAmman", [0.004, 0.004], "yousef", "73", "brick dining", "Stone-front flat for sale in Jabal Amman", "شقة بواجهة حجرية للبيع في جبل عمّان", { tags: ["downtown", "quiet"], workMin: 15 }],
+    ["b3", "apartment", "sale", 85000, 2, 2, 115, 3, 1, "khalda", [0.003, -0.004], "huda", "218", "living2 bed", "Furnished two-bedroom for sale in Khalda", "شقة مفروشة بغرفتين للبيع في خلدا", { tags: ["school"] }],
+    ["b4", "apartment", "sale", 64000, 2, 1, 80, 2, 0, "jubeiha", [0.004, 0.003], "ahmad", "59", "bed kitchen", "Flat near the university in Jubeiha", "شقة قرب الجامعة في الجبيهة", { tags: ["university"] }],
+    ["b5", "apartment", "sale", 125000, 3, 2, 165, 1, 0, "deirGhbar", [0.004, -0.003], "faris", "147", "dining living", "Family flat for sale in Deir Ghbar", "شقة عائلية للبيع في دير غبار", { tags: ["school", "quiet"] }],
+    ["b6", "apartment", "sale", 155000, 3, 3, 190, 5, 0, "abdoun", [-0.002, 0.004], "huda", "66", "balcony living2", "Roof flat for sale in Abdoun", "روف للبيع في عبدون", { workMin: 10 }],
+    ["b7", "apartment", "sale", 58000, 1, 1, 65, 1, 1, "weibdeh", [-0.003, 0.002], "yousef", "44", "loft sunset", "Old-town flat for sale in Weibdeh", "شقة تراثية للبيع في اللويبدة", { tags: ["downtown"] }],
+    ["b8", "villa", "sale", 240000, 4, 3, 300, 0, 0, "khalda", [-0.002, 0.006], "rania", "295", "villa stone", "Villa for sale in Khalda", "فيلا للبيع في خلدا", { tags: ["school"] }],
   ] as Spec[]
 ).map(make);

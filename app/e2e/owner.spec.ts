@@ -27,8 +27,7 @@ test("AC-08.1 pinned land appears in search", async ({ page }) => {
   await expect(page.getByRole("region", { name: /Satellite view/ })).toBeVisible();
 
   await page.goto("/#/search");
-  await page.getByRole("button", { name: "Rent" }).click();
-  await page.getByRole("button", { name: "2 bedrooms" }).click();
+  await page.getByRole("button", { name: "Buy", exact: true }).click();
   await page.getByRole("button", { name: "List" }).click();
   await expect(page.getByRole("list", { name: "Results" }).getByRole("listitem").filter({ hasText: "71,000" })).toHaveCount(1);
   await page.getByRole("button", { name: "Map", exact: true }).click();

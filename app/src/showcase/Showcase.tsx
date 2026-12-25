@@ -5,13 +5,14 @@ import { img } from "../format";
 import { useI18n } from "../i18n";
 import { AUDIENCES, COMPARISON, CROPS, EARNINGS, FEATURES, MORE, PAINS, PARTNERS, PATH, TRY, type Pair } from "./content";
 import { Parcels } from "./parcels";
+import { SidePanel } from "./SidePanel";
 import { useApkUrl } from "./useApkUrl";
 
 /** The running app in a phone or a cropped panel. */
-function AppFrame({ route, title, preview, eager }: { route: string; title: string; preview?: boolean; eager?: boolean }) {
+function AppFrame({ route, title, preview, eager, verified }: { route: string; title: string; preview?: boolean; eager?: boolean; verified?: boolean }) {
   const { lang } = useI18n();
   const theme = new URLSearchParams(location.search).get("theme");
-  const src = `${DEMO_URL}?lang=${lang}${theme ? `&theme=${encodeURIComponent(theme)}` : ""}#/${route}`;
+  const src = `${DEMO_URL}?lang=${lang}${theme ? `&theme=${encodeURIComponent(theme)}` : ""}${verified ? "&preview=1" : ""}#/${route}`;
   // A new language gets a new frame, so switching adds nothing to the page's history.
   return <iframe key={lang} title={title} src={src} loading={eager ? "eager" : "lazy"} tabIndex={preview ? -1 : undefined} />;
 }
@@ -54,6 +55,8 @@ export function Showcase() {
         </div>
       </header>
 
+      <SidePanel />
+
       <main>
         <section className="night hero" id="top">
           <Parcels />
@@ -74,7 +77,7 @@ export function Showcase() {
             </div>
             <div className="phonewrap">
               <Plot no="214" size={96} />
-              <Device route="" title={t("Darek home screen", "الشاشة الرئيسية لدارَك")} eager />
+              <Device route="" title={t("Darek home screen", "الشاشة الرئيسية لدارَك")} eager verified />
             </div>
           </div>
         </section>
