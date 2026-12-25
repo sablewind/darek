@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router";
 import { Account } from "./screens/Account";
+import { AddProperty } from "./screens/AddProperty";
 import { Assistant } from "./screens/Assistant";
 import { Compare } from "./screens/Compare";
 import { History } from "./screens/History";
@@ -28,6 +29,8 @@ export function App() {
         <Route path="/history/:id" element={<History />} />
         <Route path="/deals" element={<Deals />} />
         <Route path="/owner" element={<Owner />} />
+        <Route path="/add" element={<AddProperty />} />
+        <Route path="/edit/:id" element={<AddProperty key="edit" />} />
         <Route path="/account" element={<Account />} />
         <Route path="/verify" element={<Verify />} />
         <Route path="/assistant" element={<Assistant />} />

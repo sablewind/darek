@@ -40,6 +40,7 @@ export function PropertyPage() {
         <span className="tag" style={{ padding: "4px 10px" }}>
           {`${(shot % p.photos.length) + 1} / ${p.photos.length}`}
         </span>
+        {p.featured && <span className="badge">{t("Featured", "مميّز")}</span>}
       </button>
       <div className="row between">
         <Price value={p.price} per={p.deal === "rent"} />

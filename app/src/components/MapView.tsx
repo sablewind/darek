@@ -33,6 +33,10 @@ export function MapView({ label, kind, center, zoom, height, pins, onPin, onPick
     L.tileLayer(url, { attribution }).addTo(m);
     markers.current = L.layerGroup().addTo(m);
     m.on("click", (e) => handlers.current.onPick?.(e.latlng.lat, e.latlng.lng));
+    // Keyboard users pin the middle of the map with Enter.
+    m.getContainer().addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target === m.getContainer()) handlers.current.onPick?.(m.getCenter().lat, m.getCenter().lng);
+    });
     map.current = m;
     return () => {
       m.remove();
@@ -58,5 +62,5 @@ export function MapView({ label, kind, center, zoom, height, pins, onPin, onPick
     }
   }, [pins, kind]);
 
-  return <div ref={box} className="livemap" style={{ height }} role="img" aria-label={label} />;
+  return <div ref={box} className="livemap" style={{ height }} role={onPick ? "application" : "img"} aria-label={label} />;
 }

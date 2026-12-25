@@ -31,6 +31,9 @@ export type State = {
   offers: Offer[];
   booked: { property: string; from: string; to: string }[];
   deals: Deal[];
+  /** Properties the viewer published, and edits to any property. */
+  listings: Property[];
+  changes: Record<string, Partial<Property>>;
   messages: Record<string, Message[]>;
   reviews: Review[];
   disputes: Dispute[];
@@ -50,6 +53,8 @@ const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, vie
   offers: seedOffers(new Date()),
   booked: seedBooked(new Date()),
   deals: seedDeals(new Date()),
+  listings: [],
+  changes: {},
   messages: seedMessages(new Date()),
   reviews: [],
   disputes: seedDisputes(new Date()),
@@ -57,7 +62,7 @@ const seed = (): State => ({ person: "lina", filters: { ...defaultFilters }, vie
 
 export const store = createStore<State>("darek-demo-v1", seed);
 
-export const allProperties = (_s: State): Property[] => PROPERTIES;
+export const allProperties = (s: State): Property[] => [...s.listings, ...PROPERTIES].map((p) => ({ ...p, ...s.changes[p.id] }));
 export const findProperty = (s: State, id: string | undefined) => allProperties(s).find((p) => p.id === id);
 export const currentPerson = (s: State) => PEOPLE.find((p) => p.id === s.person) ?? PEOPLE[0];
 export const situationOf = (s: State, p: Person = currentPerson(s)) => s.situations[p.id] ?? p.situation;

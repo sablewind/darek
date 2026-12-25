@@ -17,3 +17,6 @@ T-006 doing
 T-006 verify: cd app && npx playwright test -g "AC-06\." -> 3 passed; suite: vitest 19 passed, playwright 16 passed
 T-006 done fdbf551
 T-007 doing
+T-007 verify: cd app && npx playwright test -g "AC-07\." -> 5 passed; suite: vitest 19 passed, playwright 21 passed
+T-007 done 75f0c27
+T-008 doing
