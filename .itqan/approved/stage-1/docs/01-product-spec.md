@@ -1,8 +1,8 @@
 ---
 id: product-spec
-version: 2
+version: 3
 status: approved
-approved_at: 2026-12-25
+approved_at: 2026-12-26
 depends_on: docs/input
 ---
 
@@ -100,6 +100,10 @@ Example: dark mode on -> dark background.
 ##### AC-02.5 Buy as well as rent
 WHEN a viewer chooses Buy on the home feed or in search, THE SYSTEM SHALL show the properties for sale with their prices.
 Example: tap "Buy" -> apartments, villas and land for sale appear, including two-bedroom apartments.
+
+##### AC-02.6 Reels
+WHEN a viewer opens Reels, THE SYSTEM SHALL show one home at a time full screen, its photos moving slowly with its price, title and area, and move to the next home on a swipe up.
+Example: swipe up -> the next home; tap "View home" -> its property page.
 
 #### US-03 Recommendations for my situation
 Priority: P1. Source: "Directed recommendations: ranked by the user's situation." Changed by the owner: reasons are shown, but not the viewer's details or how they were read.
@@ -224,7 +228,7 @@ WHEN a user enters price, down payment, rate and years, THE SYSTEM SHALL show th
 Example: 100,000 JOD, 20,000 down, 7% a year, 20 years -> 620.24 JOD a month.
 
 ## Later
-- Short reels video feed
+- Filmed or uploaded video in reels (reels move the listing photos)
 - Hotels and broker accounts
 - Google and Apple sign-in
 - iOS app

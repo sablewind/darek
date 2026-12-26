@@ -16,6 +16,7 @@
 | AC-02.3 | US-02 | SCR-04 | — | T-002 | app/e2e/browse.spec.ts |
 | AC-02.4 | US-02 | SCR-02 | — | T-002 | app/e2e/browse.spec.ts |
 | AC-02.5 | US-02 | — | — | T-012 | app/e2e/browse.spec.ts |
+| AC-02.6 | US-02 | SCR-19 | — | T-013 | app/e2e/reels.spec.ts |
 | AC-03.1 | US-03 | SCR-05 | — | T-003 | app/e2e/recommend.spec.ts |
 | AC-03.2 | US-03 | SCR-02, SCR-18 | — | T-003 | app/e2e/recommend.spec.ts |
 | AC-03.3 | US-03 | — | — | T-012 | app/e2e/recommend.spec.ts |
@@ -39,4 +40,4 @@
 | AC-09.1 | US-09 | SCR-16 | — | T-009 | app/e2e/services.spec.ts |
 | AC-09.2 | US-09 | SCR-17 | — | T-009 | app/e2e/services.spec.ts |
 
-Errors: 0 · Warnings: 0 · Generated: 2026-12-25T19:57:24.673Z
+Errors: 0 · Warnings: 0 · Generated: 2026-12-26T12:47:51.360Z

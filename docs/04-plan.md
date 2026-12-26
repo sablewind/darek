@@ -2,7 +2,7 @@
 id: plan
 version: 1
 status: approved
-approved_at: 2026-12-25
+approved_at: 2026-12-26
 depends_on: docs/01-product-spec.md
 ---
 
@@ -126,3 +126,12 @@ depends_on: docs/01-product-spec.md
 - **Contract:** SCR-01, SCR-02, SCR-03, SCR-18
 - **Test first:** "AC-01.7", "AC-02.5", "AC-03.3"
 - **Verify:** `cd app && npx playwright test -g "AC-01\.7|AC-02\.5|AC-03\.3"` -> 4 passed
+
+### T-013 Photo reels
+- **Goal:** Homes one at a time full screen, photos moving, swipe up for the next.
+- **Covers:** AC-02.6
+- **Depends:** T-012
+- **Files:** app/src/screens/Reels.tsx, app/src/feed.ts, app/src/screens/Home.tsx, app/src/theme.css, app/e2e/reels.spec.ts
+- **Contract:** SCR-19, SCR-02
+- **Test first:** "AC-02.6"
+- **Verify:** `cd app && npx playwright test -g "AC-02\.6"` -> 3 passed

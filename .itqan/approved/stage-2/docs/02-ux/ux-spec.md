@@ -2,7 +2,7 @@
 id: ux-spec
 version: 1
 status: approved
-approved_at: 2026-12-25
+approved_at: 2026-12-26
 depends_on: docs/01-product-spec.md
 ---
 
@@ -180,6 +180,14 @@ Contrast: #06181B on #63CDD1 = 9.69
 - **Actions:** Switch; open services
 - **States:** Empty: one sentence and the next action. Loading: content is on the device; a map shows its tint while tiles load. Error: say what failed and how to retry. Success: Switching person re-ranks the feed.
 - **Mockup:** docs/02-ux/mockups/SCR-18.html
+
+### SCR-19 Reels
+- **Purpose:** Browse homes one at a time, full screen
+- **Serves:** AC-02.6
+- **Shows:** Photos, price, title, area, verification, featured label, reason
+- **Actions:** Swipe up for the next; tap to pause; View home; Save; Back
+- **States:** Empty: not possible, the demo always has homes. Loading: the dark ground shows while a photo loads. Error: none. Success: photos move; with reduced motion they stay still until tapped.
+- **Mockup:** docs/02-ux/mockups/SCR-19.html
 
 ## Non-UI acceptance criteria
 none

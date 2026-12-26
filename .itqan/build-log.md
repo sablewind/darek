@@ -38,3 +38,7 @@ T-012 doing
 T-012 verify: cd app && npx playwright test -g "AC-01\.7|AC-02\.5|AC-03\.3" -> 4 passed; suite: vitest 22 passed, playwright 39 passed
 T-012 done 4c8ed51
 BUILD reviewed COMPLIANT
+T-013 doing
+T-013 verify: cd app && npx playwright test -g "AC-02\.6" -> 5 passed; suite: vitest 22 passed, playwright 46 passed
+T-013 reviewed COMPLIANT
+T-013 done 22b780b
