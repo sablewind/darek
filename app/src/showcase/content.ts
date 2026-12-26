@@ -57,6 +57,7 @@ export const FEATURE_LIST: Pair[] = [
   ["History of each property: sales, rentals, services, disputes", "سجل كل عقار: البيع والإيجار والخدمات والنزاعات"],
   ["A protected deal with every step logged", "صفقة محمية وكل خطوة فيها مسجّلة"],
   ["Recommendations that fit your life", "ترشيحات تناسب حياتك"],
+  ["Photo reels: swipe from one home to the next", "ريلز بالصور: اسحب من بيت إلى التالي"],
   ["Ask the assistant in your own words", "اسأل المساعد بكلماتك"],
   ["Map, list and satellite views", "عرض خريطة وقائمة وصور القمر الصناعي"],
   ["Saved groups, made by you or suggested", "مجموعات محفوظات من صنعك أو مقترحة"],

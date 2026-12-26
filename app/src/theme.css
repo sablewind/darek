@@ -175,3 +175,35 @@
   .date-field:focus-within { outline: 3px solid var(--seal); outline-offset: 2px }
   .date-field input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
 }
+
+/* Reels: one home fills the screen; swipe up for the next. */
+@layer components {
+  .reels { background: var(--night); color: #fff }
+  .reels-top { position: absolute; top: env(safe-area-inset-top); inset-inline: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 24px 16px 0 }
+  .reels-top h1 { font-size: 22px; text-shadow: 0 1px 8px rgba(3, 22, 25, .7) }
+  .reels-list { flex: 1; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain }
+  .reel { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden }
+  .reel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation-duration: 3.8s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused }
+  .reel > img.drift-in { animation-name: drift-in }
+  .reel > img.drift-out { animation-name: drift-out }
+  .reel.running > img { animation-play-state: running }
+  @keyframes drift-in { from { transform: scale(1.04) translateX(-1.5%) } to { transform: scale(1.18) translateX(1.5%) } }
+  @keyframes drift-out { from { transform: scale(1.18) translateX(-2%) } to { transform: scale(1.05) translateX(1%) } }
+  .reel-tap { position: absolute; inset: 0; border: 0; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer }
+  .reel-bars { position: absolute; top: 12px; inset-inline: 16px; display: flex; gap: 4px; pointer-events: none }
+  .reel-bars i { flex: 1; height: 3px; border-radius: 2px; background: linear-gradient(#fff, #fff) no-repeat rgba(255, 255, 255, .35); background-size: 0 }
+  [dir=rtl] .reel-bars i { background-position: right }
+  .reel-bars i.done { background-size: 100% }
+  .reel-bars i.now { animation: fill 3.5s linear both; animation-play-state: paused }
+  .reel.running .reel-bars i.now { animation-play-state: running }
+  @keyframes fill { to { background-size: 100% } }
+  .reel-info { position: absolute; inset-inline: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 80px 20px 20px; background: linear-gradient(transparent, rgba(3, 22, 25, .72) 35%, rgba(3, 22, 25, .94)); pointer-events: none }
+  .reel-info > * { pointer-events: auto }
+  .reel-info h2 { font-size: 22px }
+  .reel-info .price, .reel-info .price small { color: #fff }
+  .reel-info > .row { align-self: stretch; margin-top: 8px }
+  .reel-info .btn { background: var(--seal); border-color: var(--seal); color: var(--ink-fixed) }
+  .reel-tag { background: var(--surface); color: var(--ink); border-radius: 12px; padding: 4px 10px 4px 6px }
+  .reel-why { display: flex; gap: 8px; align-items: center; font-size: 14px; background: rgba(255, 255, 255, .16); border-radius: 12px; padding: 6px 12px }
+  @media (prefers-reduced-motion: reduce) { .reel > img, .reel-bars i.now { animation: none !important } .reel-bars i.now { background-size: 100% } }
+}

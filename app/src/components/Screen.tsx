@@ -25,7 +25,7 @@ function TabBar() {
   );
 }
 
-function Back({ fallback }: { fallback: string }) {
+export function Back({ fallback }: { fallback: string }) {
   const { t } = useI18n();
   const navigate = useNavigate();
   return (

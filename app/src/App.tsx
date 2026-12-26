@@ -11,6 +11,7 @@ import { Owner } from "./screens/Owner";
 import { DealPage } from "./screens/Deal";
 import { Messages } from "./screens/Messages";
 import { Review } from "./screens/Review";
+import { Reels } from "./screens/Reels";
 import { Mortgage } from "./screens/Mortgage";
 import { Services } from "./screens/Services";
 import { Home } from "./screens/Home";
@@ -24,6 +25,7 @@ export function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/reels" element={<Reels />} />
         <Route path="/search" element={<Search />} />
         <Route path="/property/:id" element={<PropertyPage />} />
         <Route path="/saved" element={<Saved />} />

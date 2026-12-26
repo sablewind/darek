@@ -6,10 +6,9 @@ import { ListingCard } from "../components/property";
 import { Screen } from "../components/Screen";
 import { Icon } from "../components/icons";
 import { details, img } from "../format";
-import { PEOPLE } from "../data/seed";
+import { homeFeed } from "../feed";
 import { useI18n } from "../i18n";
-import { general, rank } from "../rank";
-import { allProperties, currentPerson, isVerified, situationOf, store } from "../state";
+import { currentPerson, store } from "../state";
 
 export function Home() {
   const { t, tx, lang } = useI18n();
@@ -17,11 +16,7 @@ export function Home() {
   const me = currentPerson(state);
   const [saving, setSaving] = useState<string | null>(null);
   const deal = state.homeDeal ?? "rent";
-  // Verification is where the app learns about a person. The showcase picture shows the default one as verified.
-  const known = isVerified(state) || (me.id === PEOPLE[0].id && new URLSearchParams(location.search).has("preview"));
-  const feed = known
-    ? rank(allProperties(state), situationOf(state), deal)
-    : general(allProperties(state), deal).map((property) => ({ property, why: null }));
+  const feed = homeFeed(state);
   const choose = (next: "rent" | "sale") => store.update((s) => void (s.homeDeal = next));
   return (
     <Screen
@@ -30,6 +25,9 @@ export function Home() {
       overlay={saving && <SaveSheet id={saving} onClose={() => setSaving(null)} />}
       actions={
         <>
+          <Link className="round" to="/reels" aria-label={t("Reels", "ريلز")}>
+            <Icon name="play" />
+          </Link>
           <Link className="round" to="/assistant" aria-label={t("Assistant", "المساعد")}>
             <Icon name="spark" />
           </Link>
