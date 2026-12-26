@@ -203,6 +203,9 @@
   .reel-info .price, .reel-info .price small { color: #fff }
   .reel-info > .row { align-self: stretch; margin-top: 8px }
   .reel-info .btn { background: var(--seal); border-color: var(--seal); color: var(--ink-fixed) }
+  .reel-featured { background: var(--seal); color: var(--ink-fixed); border-radius: 999px; padding: 2px 12px; font-size: 14px; font-weight: 600 }
+  /* The reel clips what sits outside it, so the focus ring is drawn inside. */
+  .reels-list:focus-visible, .reel-tap:focus-visible { outline: 3px solid var(--seal); outline-offset: -4px }
   .reel-tag { background: var(--surface); color: var(--ink); border-radius: 12px; padding: 4px 10px 4px 6px }
   .reel-why { display: flex; gap: 8px; align-items: center; font-size: 14px; background: rgba(255, 255, 255, .16); border-radius: 12px; padding: 6px 12px }
   @media (prefers-reduced-motion: reduce) { .reel > img, .reel-bars i.now { animation: none !important } .reel-bars i.now { background-size: 100% } }

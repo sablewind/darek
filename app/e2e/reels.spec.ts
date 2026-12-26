@@ -26,31 +26,47 @@ test("AC-02.6 reels show one home at a time, and a swipe up brings the next", as
 });
 
 test("AC-02.6 the photos of the home on screen move by themselves, and a tap pauses them", async ({ page }) => {
-  await page.clock.install();
   await page.goto("/#/reels");
   const first = page.locator(slides).nth(0);
   const photo = first.locator("img.on");
   await expect(photo).not.toHaveCSS("animation-name", "none");
   const src = await photo.getAttribute("src");
-  await page.clock.runFor(4000);
+  await page.waitForTimeout(4000);
   await expect(photo).not.toHaveAttribute("src", src!);
 
   await first.getByRole("button", { name: "Pause" }).click();
   const held = await photo.getAttribute("src");
-  await page.clock.runFor(8000);
+  await page.waitForTimeout(4500);
   await expect(photo).toHaveAttribute("src", held!);
 });
 
 test("AC-02.6 reduced motion keeps the photos still until tapped", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.clock.install();
   await page.goto("/#/reels");
   const first = page.locator(slides).nth(0);
   const photo = first.locator("img.on");
   await expect(photo).toHaveCSS("animation-name", "none");
   const src = await photo.getAttribute("src");
-  await page.clock.runFor(9000);
+  await page.waitForTimeout(4500);
   await expect(photo).toHaveAttribute("src", src!);
   await first.getByRole("button", { name: "Next photo" }).click();
   await expect(photo).not.toHaveAttribute("src", src!);
+});
+
+test("AC-02.6 pausing keeps the time already watched", async ({ page }) => {
+  await page.goto("/#/reels");
+  const first = page.locator(slides).nth(0);
+  const photo = first.locator("img.on");
+  const src = await photo.getAttribute("src");
+  await page.waitForTimeout(2500);
+  await first.getByRole("button", { name: "Pause" }).click();
+  await page.waitForTimeout(2000);
+  await first.getByRole("button", { name: "Play" }).click();
+  // About a second is left, not another three and a half.
+  await expect(photo).not.toHaveAttribute("src", src!, { timeout: 2200 });
+});
+
+test("AC-02.6 a featured home is labelled in reels too", async ({ page }) => {
+  await page.goto("/#/reels");
+  await expect(page.locator(slides).nth(0)).toContainText("Featured");
 });

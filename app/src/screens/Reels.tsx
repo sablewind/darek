@@ -11,8 +11,6 @@ import { homeFeed } from "../feed";
 import { isSaved } from "../saved";
 import { store } from "../state";
 
-const SECONDS = 3.5;
-
 const prefersStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** One home: its photos drift and change while it is the one on screen. */
@@ -31,12 +29,6 @@ function Reel({ p, why, on, near, saved, onSave }: { p: Property; why?: string; 
     }
   }, [on]);
 
-  useEffect(() => {
-    if (!running || count < 2) return;
-    const timer = setTimeout(() => setShot((n) => (n + 1) % count), SECONDS * 1000);
-    return () => clearTimeout(timer);
-  }, [running, shot, count]);
-
   const action = still ? t("Next photo", "الصورة التالية") : paused ? t("Play", "تشغيل") : t("Pause", "إيقاف مؤقت");
   return (
     <article className={running ? "reel running" : "reel"} data-testid="reel" data-id={p.id}>
@@ -44,12 +36,14 @@ function Reel({ p, why, on, near, saved, onSave }: { p: Property; why?: string; 
       <button className="reel-tap" aria-label={action} onClick={() => (still ? setShot((shot + 1) % count) : setPaused(!paused))}>
         {paused && <Icon name="play" size={44} />}
       </button>
+      {/* The bar is the timer, so a pause holds the bar, the drift and the next photo together. */}
       <div className="reel-bars" aria-hidden="true">
         {p.photos.map((photo, i) => (
-          <i key={photo} className={i < shot ? "done" : i === shot ? "now" : ""} />
+          <i key={i} className={i < shot ? "done" : i === shot ? "now" : ""} onAnimationEnd={() => setShot((i + 1) % count)} />
         ))}
       </div>
       <div className="reel-info">
+        {p.featured && <span className="reel-featured">{t("Featured", "مميّز")}</span>}
         <span className="reel-tag">
           <Verification p={p} />
         </span>
