@@ -38,7 +38,7 @@ function Reel({ p, why, on, near, saved, onSave }: { p: Property; why?: string; 
       </button>
       {/* The bar is the timer, so a pause holds the bar, the drift and the next photo together. */}
       <div className="reel-bars" aria-hidden="true">
-        {p.photos.map((photo, i) => (
+        {p.photos.map((_, i) => (
           <i key={i} className={i < shot ? "done" : i === shot ? "now" : ""} onAnimationEnd={() => setShot((i + 1) % count)} />
         ))}
       </div>
