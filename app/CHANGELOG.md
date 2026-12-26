@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/sablewind/darek/compare/v0.3.0...v0.4.0) (2026-12-26)
+
+
+### Features
+
+* photo reels, one home at a time with swipe up (T-013) ([88cdf89](https://github.com/sablewind/darek/commit/88cdf894aee7e59e0bb1f753639d4f3a4325fccb))
+
+
+### Bug Fixes
+
+* keep reel pause in step, show the focus ring and label featured homes (T-013) ([cd7cf29](https://github.com/sablewind/darek/commit/cd7cf29ed5d78e80838fce46f3d8d327937316b9))
+* remove an unused variable that failed the type check (T-013) ([22b780b](https://github.com/sablewind/darek/commit/22b780baff7af1fe47b4330de88c9f97cf093e13))
+
 ## [0.3.0](https://github.com/sablewind/darek/compare/v0.2.2...v0.3.0) (2026-12-25)
 
 
